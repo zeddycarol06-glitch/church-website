@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omung'i SDA Church - Home">
+    <title>Home - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Scroll to top button -->
+<div class="scroll-up-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-angle-up"></i></div>
+
+<!-- Simplified Navigation -->
+<nav>
+    <div class="max-width">
+        <div class="logo"><a href="index.html">Omung'i <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="church-board.html"><i class="fas fa-cog"></i> Admin</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="max-width">
+        <div class="home-content">
+            <div class="text-1">Welcome to</div>
+            <div class="text-2">Omung'i SDA Church</div>
+            <div class="text-3">
+                <span class="typing-text" id="typing-el"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    var el = document.getElementById('typing-el');
+    if (el) {
+        var strings = ["A Place of Worship", "A House of Prayer", "A Family in Christ", "Growing in Faith Together", "Welcome to Omung'i SDA Church"];
+        var si = 0, ci = 0, del = false;
+        function tp() {
+            var s = strings[si];
+            if (del) {
+                ci--;
+                if (ci > 0) {
+                    el.textContent = s.substring(0, ci);
+                    setTimeout(tp, 60);
+                } else {
+                    del = false;
+                    si = (si + 1) % strings.length;
+                    setTimeout(tp, 500);
+                }
+            } else {
+                ci++;
+                el.textContent = s.substring(0, ci);
+                if (ci < s.length) {
+                    setTimeout(tp, 80);
+                } else {
+                    del = true;
+                    setTimeout(tp, 2500);
+                }
+            }
+        }
+        tp();
+    }
+})();
+</script>
+
+<!-- Quick Links -->
+<section class="services" id="quick-links">
+    <div class="max-width">
+        <h2 class="title">Quick Links</h2>
+        <div class="serv-content">
+            <div class="card"><div class="box"><a href="about.html"><i class="fas fa-info-circle"></i><div class="text">About Us</div></a></div></div>
+            <div class="card"><div class="box"><a href="ministries.html"><i class="fas fa-hands-helping"></i><div class="text">Ministries</div></a></div></div>
+            <div class="card"><div class="box"><a href="calendar.html"><i class="fas fa-calendar-alt"></i><div class="text">Calendar</div></a></div></div>
+            <div class="card"><div class="box"><a href="gallery.html"><i class="fas fa-images"></i><div class="text">Gallery</div></a></div></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Omung'i SDA Church. All rights reserved.</p>
+        <p class="footer-verse">"God is love" - 1 John 4:8</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

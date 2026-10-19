@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasury - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Treasury Page Header -->
+<nav class="board-nav">
+    <div class="board-nav-content">
+        <div class="board-logo">Omung'i SDA Church - Treasury</div>
+        <div class="board-nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" id="treasuryLogout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="board-container">
+    <h1>Treasury Department</h1>
+
+    <!-- Quick Stats -->
+    <div class="board-stats">
+        <div class="stat-card">
+            <i class="fas fa-hand-holding-usd"></i>
+            <h3>Total Tithes</h3>
+            <p id="totalTithes">KSh 0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-donate"></i>
+            <h3>Total Offerings</h3>
+            <p id="totalOfferings">KSh 0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Total Income</h3>
+            <p id="totalIncomeTreasury">KSh 0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-wallet"></i>
+            <h3>Balance</h3>
+            <p id="treasuryBalance">KSh 0</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="board-tabs">
+        <button class="tab-btn active" data-tab="tithes">Tithes</button>
+        <button class="tab-btn" data-tab="offerings">Offerings</button>
+        <button class="tab-btn" data-tab="expenses">Expenses</button>
+        <button class="tab-btn" data-tab="mpesa">M-Pesa Giving</button>
+        <button class="tab-btn" data-tab="reports">Financial Reports</button>
+    </div>
+
+    <!-- Tithes Tab -->
+    <div class="tab-content active" id="tithes">
+        <div class="section-header">
+            <h2><i class="fas fa-hand-holding-usd"></i> Tithes Collection</h2>
+        </div>
+        <div class="form-card">
+            <h3>Record Tithe Payment</h3>
+            <form id="titheForm">
+                <input type="text" id="memberName" placeholder="Member Name" required>
+                <input type="number" id="titheAmount" placeholder="Amount (KSh)" required>
+                <input type="date" id="titheDate" required>
+                <button type="submit">Record Tithe</button>
+            </form>
+        </div>
+        <div class="records-list" id="tithesList"></div>
+    </div>
+
+    <!-- Offerings Tab -->
+    <div class="tab-content" id="offerings">
+        <div class="section-header">
+            <h2><i class="fas fa-donate"></i> Offerings</h2>
+        </div>
+        <div class="form-card">
+            <h3>Record Offering</h3>
+            <form id="offeringForm">
+                <select id="offeringType" required>
+                    <option value="">Select Offering Type</option>
+                    <option value="General Offering">General Offering</option>
+                    <option value="Thanksgiving">Thanksgiving</option>
+                    <option value="Building Fund">Building Fund</option>
+                    <option value="Missions">Missions</option>
+                    <option value="Youth">Youth</option>
+                    <option value="Children">Children</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="number" id="offeringAmount" placeholder="Amount (KSh)" required>
+                <input type="date" id="offeringDate" required>
+                <button type="submit">Record Offering</button>
+            </form>
+        </div>
+        <div class="records-list" id="offeringsList"></div>
+    </div>
+
+    <!-- Expenses Tab -->
+    <div class="tab-content" id="expenses">
+        <div class="section-header">
+            <h2><i class="fas fa-file-invoice-dollar"></i> Church Expenses</h2>
+        </div>
+        <div class="form-card">
+            <h3>Record Expense</h3>
+            <form id="expenseForm">
+                <select id="expenseCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Utilities">Utilities (Water, Electricity)</option>
+                    <option value="Maintenance">Church Maintenance</option>
+                    <option value="Salaries">Staff Salaries</option>
+                    <option value="Outreach">Outreach Programs</option>
+                    <option value="Youth">Youth Activities</option>
+                    <option value="Camp Expenses">Camp Expenses</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="number" id="expenseAmount" placeholder="Amount (KSh)" required>
+                <input type="date" id="expenseDate" required>
+                <textarea id="expenseDesc" placeholder="Description"></textarea>
+                <button type="submit">Record Expense</button>
+            </form>
+        </div>
+        <div class="records-list" id="expensesList"></div>
+    </div>
+
+    <!-- M-Pesa Giving Tab -->
+    <div class="tab-content" id="mpesa">
+        <div class="section-header">
+            <h2><i class="fas fa-mobile-alt"></i> M-Pesa Giving</h2>
+        </div>
+        
+        <div class="mpesa-info">
+            <div class="mpesa-steps">
+                <h3>How to Give via M-Pesa</h3>
+                <ol>
+                    <li>Go to <strong>M-Pesa</strong> on your phone</li>
+                    <li>Select <strong>Lipa na M-Pesa</strong></li>
+                    <li>Select <strong>Pay Bill</strong></li>
+                    <li>Enter <strong>Business Number:</strong> <span class="highlight">247247</span></li>
+                    <li>Enter <strong>Account Number:</strong> 821303</li>
+                    <li>Enter <strong>Amount</strong> and confirm</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="form-card">
+            <h3>Record M-Pesa Payment</h3>
+            <form id="mpesaPaymentForm">
+                <input type="text" id="mpesaPayerName" placeholder="Your Full Name" required>
+                <input type="tel" id="mpesaPhone" placeholder="M-Pesa Phone Number (e.g., 0712345678)" required>
+                <select id="mpesaPaymentType" required>
+                    <option value="">Select Payment Type</option>
+                    <option value="Tithe">Tithe</option>
+                    <option value="Offering">Offering</option>
+                    <option value="Building Fund">Building Fund</option>
+                    <option value="Thanksgiving">Thanksgiving</option>
+                    <option value="Missions">Missions</option>
+                    <option value="Youth">Youth</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="number" id="mpesaAmount" placeholder="Amount (KSh)" required>
+                <input type="text" id="mpesaTransactionId" placeholder="M-Pesa Transaction ID (e.g., XXX123XXX)" required>
+                <input type="date" id="mpesaDate" required>
+                <button type="submit">Record Payment</button>
+            </form>
+        </div>
+        
+        <div class="records-list" id="mpesaList"></div>
+    </div>
+
+    <!-- Financial Reports Tab -->
+    <div class="tab-content" id="reports">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-pie"></i> Financial Reports</h2>
+        </div>
+        
+        <div class="finance-summary">
+            <div class="summary-item">
+                <span>Total Income (Tithes + Offerings):</span>
+                <span id="totalIncomeDisplay" class="income-text">KSh 0</span>
+            </div>
+            <div class="summary-item">
+                <span>Total Expenses:</span>
+                <span id="totalExpensesDisplay" class="expense-text">KSh 0</span>
+            </div>
+            <div class="summary-item total">
+                <span>Current Balance:</span>
+                <span id="netBalance">KSh 0</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Generate Report</h3>
+            <form id="reportForm">
+                <select id="reportType">
+                    <option value="monthly">Monthly Report</option>
+                    <option value="quarterly">Quarterly Report</option>
+                    <option value="annual">Annual Report</option>
+                </select>
+                <input type="number" id="reportYear" placeholder="Year" value="2026">
+                <button type="button" onclick="generateReport()">Generate</button>
+            </form>
+            <div id="reportOutput" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+</div>
+
+<footer class="board-footer">
+    <p>&copy; 2026 Omung'i SDA Church - Treasury Department</p>
+</footer>
+
+<script src="treasury.js"></script>
+
+</body>
+</html>

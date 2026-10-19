@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omung'i SDA Church - A Christ-centered community in Migori, Kenya dedicated to worship, evangelism, and service. Seventh-day Adventist Church.">
+    <meta name="keywords" content="SDA Church, Seventh-day Adventist, Omung'i, Migori, Kenya, Church, Worship, Christianity, Sabbath School">
+    <meta name="author" content="Omung'i SDA Church">
+    <meta name="robots" content="index, follow">
+    <title>Omung'i SDA Church | A Place of Worship, Prayer & Fellowship</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231a365d' width='100' height='100' rx='15'/><text y='65' x='50' text-anchor='middle' font-size='55' fill='white'>⛪</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Smooth section transitions */
+        section { 
+            position: relative;
+            transition: background 0.3s ease;
+        }
+        
+        /* Professional title underline */
+        .title { 
+            font-size: 32px; 
+            margin-bottom: 15px; 
+            color: #1a365d; 
+            font-weight: 700; 
+            position: relative; 
+            display: inline-block;
+            text-align: center;
+        }
+        .title::after { 
+            content: ''; 
+            display: block; 
+            width: 60px; 
+            height: 4px; 
+            background: linear-gradient(90deg, #e53e3e, #1a365d);
+            margin: 15px auto 0; 
+            border-radius: 2px; 
+        }
+        
+        /* Section fade-in animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1a365d; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2d4a7c; }
+        
+        /* Professional button styles */
+        .btn-pro {
+            background: linear-gradient(135deg, #1a365d, #2d4a7c);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(26, 54, 93, 0.3);
+        }
+        .btn-pro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 54, 93, 0.4);
+        }
+        
+        .btn-pro-secondary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+        .btn-pro-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+        
+        @media(max-width: 768px) {
+            .title { font-size: 26px; }
+        }
+        
+        /* Mobile responsive styles */
+        @media(max-width: 992px) {
+            .top-bar { display: none; }
+        }
+        
+        /* Section hover effects */
+        section:hover {
+            transition: all 0.4s ease;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        /* Link hover styles */
+        a:hover {
+            transition: color 0.3s ease;
+        }
+        
+        /* Image hover zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+        .img-zoom img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Nav active state */
+        nav ul.menu li a.active {
+            color: #e53e3e !important;
+            font-weight: 600;
+        }
+        
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Comprehensive responsive styles */
+        @media(max-width: 768px) {
+            .title { font-size: 26px; }
+            .home .text-2 { font-size: 36px !important; }
+            .home .text-1 { font-size: 18px !important; }
+            .home .typing-text { font-size: 16px !important; }
+            .home-content > div:last-child { gap: 15px !important; }
+            section { padding: 50px 0 !important; }
+            .about-content { flex-direction: column !important; gap: 30px !important; }
+            .about-image { max-width: 100% !important; }
+        }
+        
+        @media(max-width: 576px) {
+            .home .text-2 { font-size: 28px !important; }
+            .btn-pro, .btn-pro-secondary { padding: 12px 20px !important; font-size: 13px !important; }
+            .home-content > div:last-child { flex-direction: column !important; align-items: center !important; }
+            .about-nav { gap: 8px !important; }
+            .about-nav button { padding: 10px 15px !important; font-size: 12px !important; }
+            .footer-content { flex-direction: column !important; text-align: center !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#1a365d;z-index:9999;display:flex;justify-content:center;align-items:center;transition:opacity 0.5s;">
+    <div style="text-align:center;color:white;">
+        <i class="fas fa-church" style="font-size:60px;animation:pulse 1.5s infinite;"></i>
+        <p style="margin-top:20px;font-size:18px;">Omung'i SDA Church</p>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+</style>
+
+<div class="scroll-up-btn" id="scrollUpBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="opacity:0;visibility:hidden;transition:all 0.3s;">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<style>
+#scrollUpBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #1a365d, #2d4a7c);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(26, 54, 93, 0.3);
+    border: none;
+}
+#scrollUpBtn:hover {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+}
+        #scrollUpBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Social icon hover effects */
+        .top-bar a:hover { color: #ffd700 !important; }
+        footer a:hover { color: #ffd700 !important; transform: translateY(-2px); }
+        
+        /* Footer social icons hover */
+        footer div[style*="gap:10px"] a:hover {
+            background: rgba(229, 62, 62, 0.5) !important;
+        }
+    </style>
+
+<script>
+// Scroll up button show/hide
+window.addEventListener('scroll', function() {
+    const btn = document.getElementById('scrollUpBtn');
+    if (window.scrollY > 300) {
+        btn.classList.add('show');
+    } else {
+        btn.classList.remove('show');
+    }
+});
+</script>
+
+<!-- Top Bar -->
+<div class="top-bar" style="background:linear-gradient(135deg, #1a365d, #2d4a7c);color:white;padding:8px 0;font-size:13px;">
+    <div class="max-width" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <span><a href="https://maps.google.com/?q=Omung'i,Migori,Kenya" target="_blank" style="color:white;text-decoration:none;"><i class="fas fa-map-marker-alt"></i> Omung'i, Migori, Kenya</a></span>
+            <span><a href="mailto:info@omungisda.org" style="color:white;text-decoration:none;"><i class="fas fa-envelope"></i> info@omungisda.org</a></span>
+        </div>
+        <div style="display:flex;gap:15px;">
+            <a href="https://www.facebook.com/OmungiSDAChurch" target="_blank" style="color:white;text-decoration:none;font-size:16px;transition:0.3s;" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.youtube.com/@OmungiSDAChurch" target="_blank" style="color:white;text-decoration:none;font-size:16px;transition:0.3s;" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/254700000000" target="_blank" style="color:white;text-decoration:none;font-size:16px;transition:0.3s;" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/OmungiSDAChurch" target="_blank" style="color:white;text-decoration:none;font-size:16px;transition:0.3s;" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</div>
+
+<nav id="navbar">
+    <div class="max-width">
+        <div class="logo"><a href="#home"><i class="fas fa-church"></i> Omung'i <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li class="dropdown">
+                <a href="#about">About <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#about" onclick="showAboutTab('mission')">Mission & Vision</a></li>
+                    <li><a href="#about" onclick="showAboutTab('beliefs')">Beliefs</a></li>
+                    <li><a href="#about" onclick="showAboutTab('history')">Church History</a></li>
+                    <li><a href="#about" onclick="showAboutTab('focus')">Spiritual Focus</a></li>
+                </ul>
+            </li>
+            <li><a href="#choirs">Choirs</a></li>
+            <li><a href="#programmes">Programmes</a></li>
+            <li><a href="#prayer">Prayer</a></li>
+            <li><a href="#calendar">Calendar</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#groups">Groups</a></li>
+            <li><a href="#devotionals">Devotionals</a></li>
+            <li><a href="#elders">Elders</a></li>
+            <li><a href="#deaconry">Deaconry</a></li>
+            <li class="dropdown">
+                <a href="#" style="background:#e53e3e;border-radius:20px;padding:8px 15px;"><i class="fas fa-broadcast-tower"></i> Live <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="https://www.youtube.com/@OmungiSDAChurch" target="_blank"><i class="fab fa-youtube" style="color:#ff0000;"></i> Watch on YouTube</a></li>
+                    <li><a href="https://www.facebook.com/OmungiSDAChurch" target="_blank"><i class="fab fa-facebook" style="color:#1877f2;"></i> Watch on Facebook</a></li>
+                </ul>
+            </li>
+            <li><a href="admin.html"><i class="fas fa-lock"></i> Admin</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<style>
+/* Navbar scroll effect */
+#navbar {
+    transition: all 0.3s ease;
+}
+#navbar.scrolled {
+    background: rgba(26, 54, 93, 0.98) !important;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+</script>
+
+<!-- HOME -->
+<section class="home" id="home" style="position:relative;overflow:hidden;">
+    <div class="home-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, rgba(26,54,93,0.9), rgba(45,74,124,0.85));z-index:1;"></div>
+    <div class="max-width" style="position:relative;z-index:2;">
+        <div class="home-content" style="text-align:center;padding:100px 0;">
+            <div style="display:inline-block;background:rgba(255,255,255,0.1);padding:10px 30px;border-radius:30px;margin-bottom:30px;backdrop-filter:blur(10px);">
+                <span style="color:#ffd700;font-size:14px;font-weight:500;letter-spacing:2px;text-transform:uppercase;">
+                    <i class="fas fa-church"></i> Seventh-day Adventist Church
+                </span>
+            </div>
+            <div class="text-1" style="color:white;font-size:24px;font-weight:300;margin-bottom:10px;opacity:0.9;">Welcome to</div>
+            <div class="text-2" style="color:white;font-size:56px;font-weight:700;margin-bottom:20px;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">
+                Omung'i SDA Church
+            </div>
+            <div class="text-3" style="margin-bottom:40px;">
+                <span class="typing-text" id="typing-el" style="color:#ffd700;font-size:22px;font-weight:400;"></span>
+            </div>
+            <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:50px;">
+                <a href="#about" class="btn-pro-secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+                <a href="#prayer" class="btn-pro"><i class="fas fa-praying-hands"></i> Join Us in Prayer</a>
+            </div>
+            
+            <!-- Service Times Quick View -->
+            <div style="display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:50px;">
+                <div style="background:rgba(255,255,255,0.1);padding:20px 30px;border-radius:15px;backdrop-filter:blur(10px);min-width:200px;">
+                    <i class="fas fa-clock" style="color:#ffd700;font-size:24px;margin-bottom:10px;"></i>
+                    <h4 style="color:white;margin:0 0 5px;">Sabbath School</h4>
+                    <p style="color:rgba(255,255,255,0.8);margin:0;font-size:14px;">Saturdays 9:00 AM</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.1);padding:20px 30px;border-radius:15px;backdrop-filter:blur(10px);min-width:200px;">
+                    <i class="fas fa-bible" style="color:#ffd700;font-size:24px;margin-bottom:10px;"></i>
+                    <h4 style="color:white;margin:0 0 5px;">Divine Service</h4>
+                    <p style="color:rgba(255,255,255,0.8);margin:0;font-size:14px;">Saturdays 11:00 AM</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.1);padding:20px 30px;border-radius:15px;backdrop-filter:blur(10px);min-width:200px;">
+                    <i class="fas fa-praying-hands" style="color:#ffd700;font-size:24px;margin-bottom:10px;"></i>
+                    <h4 style="color:white;margin:0 0 5px;">Midweek Prayer</h4>
+                    <p style="color:rgba(255,255,255,0.8);margin:0;font-size:14px;">Wednesdays 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Down Indicator -->
+    <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite;">
+        <a href="#about" style="color:white;font-size:24px;">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </div>
+</section>
+
+<style>
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+</style>
+
+<script>
+(function() {
+    var el = document.getElementById('typing-el');
+    if (el) {
+        var strings = ["A Place of Worship", "A House of Prayer", "A Family in Christ", "Growing Together in Faith", "Sharing God's Love"];
+        var si = 0, ci = 0, del = false;
+        function tp() {
+            var s = strings[si];
+            if (del) {
+                ci--;
+                if (ci > 0) { el.textContent = s.substring(0, ci); setTimeout(tp, 60); }
+                else { del = false; si = (si + 1) % strings.length; setTimeout(tp, 500); }
+            } else {
+                ci++;
+                el.textContent = s.substring(0, ci);
+                if (ci < s.length) { setTimeout(tp, 80); }
+                else { del = true; setTimeout(tp, 2500); }
+            }
+        }
+        tp();
+    }
+})();
+
+// Remove preloader as soon as DOM is ready (not waiting for images/CDN)
+function hidePreloader() {
+    var preloader = document.getElementById('preloader');
+    if (preloader) {
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        setTimeout(function() { preloader.style.display = 'none'; }, 500);
+    }
+}
+document.addEventListener('DOMContentLoaded', hidePreloader);
+// Fallback: hide preloader after 3 seconds regardless
+setTimeout(hidePreloader, 3000);
+</script>
+
+<!-- ABOUT -->
+<section class="about" id="about" style="padding:60px 0;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;text-align:center;">About Our Church</h2>
+        
+        <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin:40px 0;">
+            <div style="flex:1;min-width:300px;">
+                <h3 style="color:#1a365d;margin-bottom:15px;">Welcome to Omung'i SDA Church</h3>
+                <p style="color:#555;line-height:1.8;font-size:15px;margin-bottom:15px;">
+                    We are a vibrant Seventh-day Adventist congregation in Migori County, Kenya, committed to living according to the teachings of Jesus Christ.
+                </p>
+                <p style="color:#555;line-height:1.8;font-size:15px;">
+                    Our church is built on <strong>prayer, worship, fellowship, and service</strong>. Whether you're a member or visitor, you'll find a warm welcome here.
+                </p>
+            </div>
+            <div style="flex:1;min-width:300px;text-align:center;">
+                <img src="images/Screenshot 2026-03-27 213430.png" alt="Church Fellowship" style="width:100%;max-width:400px;border-radius:10px;" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;margin:30px 0;flex-wrap:wrap;">
+            <button class="about-nav-btn active" onclick="showAboutTab('mission')" style="padding:10px 20px;border:2px solid #1a365d;background:#1a365d;color:white;border-radius:25px;cursor:pointer;font-size:13px;">Mission & Vision</button>
+            <button class="about-nav-btn" onclick="showAboutTab('beliefs')" style="padding:10px 20px;border:2px solid #1a365d;background:white;color:#1a365d;border-radius:25px;cursor:pointer;font-size:13px;">Beliefs</button>
+            <button class="about-nav-btn" onclick="showAboutTab('history')" style="padding:10px 20px;border:2px solid #1a365d;background:white;color:#1a365d;border-radius:25px;cursor:pointer;font-size:13px;">History</button>
+            <button class="about-nav-btn" onclick="showAboutTab('focus')" style="padding:10px 20px;border:2px solid #1a365d;background:white;color:#1a365d;border-radius:25px;cursor:pointer;font-size:13px;">Focus</button>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div id="about-mission" class="about-tab" style="display:block;">
+            <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;">
+                <div style="flex:1;min-width:280px;max-width:350px;background:white;padding:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #e53e3e;">
+                    <h3 style="color:#1a365d;margin:0 0 10px;text-align:center;"><i class="fas fa-bullseye" style="color:#e53e3e;margin-right:8px;"></i>Our Mission</h3>
+                    <p style="color:#555;line-height:1.6;font-size:13px;margin:0;text-align:center;">To make disciples of Jesus Christ through worship, fellowship, and service.</p>
+                </div>
+                <div style="flex:1;min-width:280px;max-width:350px;background:white;padding:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #1a365d;">
+                    <h3 style="color:#1a365d;margin:0 0 10px;text-align:center;"><i class="fas fa-eye" style="color:#1a365d;margin-right:8px;"></i>Our Vision</h3>
+                    <p style="color:#555;line-height:1.6;font-size:13px;margin:0;text-align:center;">To be a Christ-centered community dedicated to worship, evangelism, and service.</p>
+                </div>
+                <div style="flex:1;min-width:280px;max-width:350px;background:white;padding:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #38a169;">
+                    <h3 style="color:#1a365d;margin:0 0 10px;text-align:center;"><i class="fas fa-heart" style="color:#38a169;margin-right:8px;"></i>Welcome</h3>
+                    <p style="color:#555;line-height:1.6;font-size:13px;margin:0;text-align:center;">Our doors are open to everyone seeking a spiritual home.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beliefs -->
+        <div id="about-beliefs" class="about-tab" style="display:none;">
+            <p style="text-align:center;color:#555;font-size:14px;margin-bottom:25px;">The 28 Fundamental Beliefs of Seventh-day Adventists</p>
+            <div class="beliefs-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:15px;">
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">1. The Holy Scriptures</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The Bible, the inspired Word of God, is the supreme authority for faith and practice.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">2. The Trinity</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">There is one God: Father, Son, and Holy Spirit — a unity of three co-eternal Persons.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">3. The Father</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">God the Father is the Creator of all things, infinite in love, power, and wisdom.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #d69e2e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">4. The Son</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Jesus Christ is the Son of God, fully divine, who incarnated to redeem humanity.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #805ad5;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">5. The Holy Spirit</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The Holy Spirit is the divine Agent who convicts, converts, and empowers believers.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">6. Creation</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">God created the universe in six literal days and made humanity in His image.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">7. The Nature of Humanity</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Human beings are created in the image of God; body, mind, and spirit are unified.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">8. The Great Controversy</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The conflict between Christ and Satan began in heaven and continues on earth.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #d69e2e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">9. The Life, Death, and Resurrection of Christ</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Christ died for our sins, rose victorious, and ascended to minister in heaven.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #805ad5;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">10. The Experience of Salvation</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Salvation is through faith in Christ, by grace, leading to transformation of life.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">11. Growing in Christ</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Believers grow through prayer, Bible study, fellowship, and obedience to God's Word.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">12. The Church</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The church is the body of Christ, called to witness and fellowship worldwide.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">13. The Remnant and Its Mission</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The remnant keeps God's commandments and bears the testimony of Jesus Christ.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #d69e2e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">14. Unity in the Body of Christ</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">True unity is found in Christ, transcending denominational and cultural boundaries.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #805ad5;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">15. Baptism</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">By immersion, baptism is a symbol of Christ's death, burial, and resurrection.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">16. The Lord's Supper</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The communion service symbolizes Christ's broken body and shed blood until He returns.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">17. Spiritual Gifts and Ministries</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">God grants spiritual gifts for the building up of the church and service to humanity.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">18. The Gift of Prophecy</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The Spirit speaking through Ellen G. White confirms biblical truth and guides the church.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #d69e2e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">19. The Law of God</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The Ten Commandments reveal God's character and His will for humanity.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #805ad5;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">20. The Sabbath</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The seventh-day Sabbath (Friday sunset to Saturday sunset) is the eternal sign of God's covenant.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">21. Stewardship</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">We are stewards of time, talents, and possessions, returning tithes and offerings to God.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">22. Christian Behavior</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Christians are called to reflect Christ's character in all aspects of life.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">23. Marriage and the Family</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Marriage is a sacred institution between one man and one woman; family is foundational to society.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #d69e2e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">24. Christ's Ministry in the Heavenly Sanctuary</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">Christ ministers in the heavenly sanctuary, applying His atoning sacrifice and preparing His people for His return.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #805ad5;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">25. The Second Coming of Christ</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The imminent, personal return of Christ will resurrect the righteous and extinguish the wicked.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #e53e3e;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">26. The Death and Resurrection of the Wicked</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The wicked will face a second death — eternal destruction at the end of the millennium.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #1a365d;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">27. The Millennium and the End of Sin</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">The millennium is the 1,000-year reign of Christ with the righteous in heaven; sin will be forever destroyed.</p>
+                </div>
+                
+                <div class="belief-item" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #38a169;">
+                    <h4 style="color:#1a365d;margin:0 0 8px;font-size:13px;">28. The New Earth</h4>
+                    <p style="font-size:11px;color:#555;line-height:1.5;margin:0;">God will create a new earth where righteousness dwells forever in His presence.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Church History -->
+        <div id="about-history" class="about-tab" style="display:none;">
+            <div style="display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;justify-content:center;">
+                <div class="history-content" style="background:white;padding:30px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);max-width:600px;flex:1;min-width:300px;">
+                    <h3 style="color:#1a365d;margin:0 0 20px;text-align:center;"><i class="fas fa-church" style="color:#e53e3e;margin-right:10px;"></i>Our Story</h3>
+                    <p style="color:#555;line-height:1.8;font-size:14px;text-align:left;margin-bottom:15px;">Omung'i SDA Church is a vibrant community of faith located in the heart of Omung'i,North Sakwa, Migori County, Kenya. Established as a Seventh-day Adventist congregation, our church has been a beacon of hope and spiritual guidance for generations of believers.</p>
+                    <p style="color:#555;line-height:1.8;font-size:14px;text-align:left;margin-bottom:15px;">Through times of growth and challenge, our congregation has remained steadfast in its commitment to biblical truth, community fellowship, and sharing the love of Christ with all who walk through our doors.</p>
+                    <p style="color:#555;line-height:1.8;font-size:14px;text-align:left;">Today, we continue the legacy of faithful discipleship, welcoming all who seek a deeper relationship with God and a community of genuine care and support.</p>
+                </div>
+                <div style="flex:1;min-width:280px;max-width:400px;">
+                    <img src="images/bible discussion.jpg" alt="Bible Discussion" style="width:100%;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.15);" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+
+        <!-- Spiritual Focus -->
+        <div id="about-focus" class="about-tab" style="display:none;">
+            <div class="focus-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:20px;">
+                <div class="focus-item" style="background:linear-gradient(135deg, #1a365d, #2d4a7c);color:white;padding:30px;border-radius:12px;text-align:center;">
+                    <i class="fas fa-praying-hands" style="font-size:36px;margin-bottom:15px;"></i>
+                    <h4 style="margin:0 0 10px;">Prayer</h4>
+                    <p style="font-size:13px;opacity:0.9;margin:0;">A church that prays together stays together. Multiple prayer meetings weekly.</p>
+                </div>
+                <div class="focus-item" style="background:linear-gradient(135deg, #e53e3e, #c53030);color:white;padding:30px;border-radius:12px;text-align:center;">
+                    <i class="fas fa-music" style="font-size:36px;margin-bottom:15px;"></i>
+                    <h4 style="margin:0 0 10px;">Worship</h4>
+                    <p style="font-size:13px;opacity:0.9;margin:0;">Lifting hearts to God through joyful praise, hymns, and contemporary worship.</p>
+                </div>
+                <div class="focus-item" style="background:linear-gradient(135deg, #38a169, #276749);color:white;padding:30px;border-radius:12px;text-align:center;">
+                    <i class="fas fa-book-open" style="font-size:36px;margin-bottom:15px;"></i>
+                    <h4 style="margin:0 0 10px;">Bible Study</h4>
+                    <p style="font-size:13px;opacity:0.9;margin:0;">Deep diving into Scripture through Sabbath School and midweek studies.</p>
+                </div>
+                <div class="focus-item" style="background:linear-gradient(135deg, #d69e2e, #b7791f);color:white;padding:30px;border-radius:12px;text-align:center;">
+                    <i class="fas fa-users" style="font-size:36px;margin-bottom:15px;"></i>
+                    <h4 style="margin:0 0 10px;">Fellowship</h4>
+                    <p style="font-size:13px;opacity:0.9;margin:0;">Building lasting relationships through meals, outreach, and community events.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function showAboutTab(tab) {
+    document.querySelectorAll('.about-tab').forEach(t => t.style.display = 'none');
+    document.getElementById('about-' + tab).style.display = 'block';
+    document.querySelectorAll('.about-nav-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.background = 'white';
+        b.style.color = '#1a365d';
+    });
+    event.target.classList.add('active');
+    event.target.style.background = '#1a365d';
+    event.target.style.color = 'white';
+}
+</script>
+
+<!-- CHOIRS -->
+<section id="choirs" style="padding:60px 0;background:#f8f9fa;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;text-align:center;"><i class="fas fa-music" style="color:#e53e3e;"></i> Our Choirs</h2>
+        <p style="text-align:center;margin-bottom:30px;color:#555;">Click on any choir to see details.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;">
+
+            <!-- Church Choir -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Double circular rose purple choir dresses.jpg" alt="Church Choir" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('church')" onerror="this.style.display='none'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-users" style="color:#e53e3e;margin-right:8px;"></i>Church Choir</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Leads worship every Sabbath with traditional and contemporary hymns.</p>
+                <div id="verse-church" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Sing to the LORD with grateful praise; make music to our God on the harp." — Psalm 147:7</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Wednesdays 4PM & Sabbath 9AM</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Contact choir director after service</p>
+                </div>
+            </div>
+
+            <!-- Youth Choir -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Omung'i youth choir.jpeg" alt="Youth Choir" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('youth')" onerror="this.src='images/placeholder.jpg'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-music" style="color:#1a365d;margin-right:8px;"></i>Youth Choir</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Energetic young voices leading contemporary worship songs.</p>
+                <div id="verse-youth" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Praise him with timbrel and dancing; praise him with the strings and pipe!" — Psalm 150:4</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Fridays 4PM & Sabbath</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Youth ages 13-35 welcome</p>
+                </div>
+            </div>
+
+            <!-- Pathfinders -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/pathfinder.jpg" alt="Pathfinders" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('pathfinder')" onerror="this.style.display='none'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-hiking" style="color:#38a169;margin-right:8px;"></i>Pathfinders</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Character development, outdoor skills, and service.</p>
+                <div id="verse-pathfinder" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Train up a child in the way he should go; even when he is old he will not depart from it." — Proverbs 22:6</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Saturdays 2PM</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Ages 10-17</p>
+                </div>
+            </div>
+
+            <!-- Ambassadors -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/ambassadors.jpg" alt="Ambassadors" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('ambassador')" onerror="this.style.display='none'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-star" style="color:#d69e2e;margin-right:8px;"></i>Ambassadors</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Young adults committed to ministry and evangelism.</p>
+                <div id="verse-ambassador" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit." — Matthew 28:19</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Sundays 3PM</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Ages 18-35</p>
+                </div>
+            </div>
+
+            <!-- Faith Ministers -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Screenshot 2026-03-27 233713.png" alt="Faith Ministers" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('faith')" onerror="this.style.display='none'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-hands-praying" style="color:#805ad5;margin-right:8px;"></i>Faith Ministers</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Visitation ministry, prayer support, and spiritual encouragement.</p>
+                <div id="verse-faith" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Bear one another's burdens, and so fulfill the law of Christ." — Galatians 6:2</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Thursdays 4PM</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Recommended by pastor</p>
+                </div>
+            </div>
+
+            <!-- Adventurer Choir -->
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Senegal.jpg" alt="Adventurer Choir" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px;cursor:pointer;" onclick="toggleChoirVerse('adventurer')" onerror="this.style.display='none'">
+                <h3 style="color:#1a365d;margin:0 0 10px;"><i class="fas fa-child" style="color:#ed8936;margin-right:8px;"></i>Adventurer Choir</h3>
+                <p style="color:#666;font-size:13px;line-height:1.5;">Activities, crafts, and Bible stories for children ages 6-9.</p>
+                <div id="verse-adventurer" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#888;font-style:italic;margin:0 0 8px;">"Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom, singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God." — Colossians 3:16</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Meets:</strong> Saturdays 1PM</p>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><strong>Join:</strong> Ages 6-9 with parent</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleChoirVerse(id) {
+    var el = document.getElementById('verse-' + id);
+    if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+
+<!-- PROGRAMMES -->
+<section class="services" id="programmes">
+    <div class="max-width">
+        <h2 class="title">Yearly Programmes</h2>
+        <div class="serv-content" id="programmesList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:15px;">
+        </div>
+    </div>
+</section>
+
+<script>
+function renderProgrammes() {
+    const list = document.getElementById('programmesList');
+    const adminProgrammes = JSON.parse(localStorage.getItem('programmes')) || [];
+    
+    const defaults = [
+        { title: "Week of Prayer" },
+        { title: "Development Funds" },
+        { title: "Camp Meeting" },
+        { title: "Youth Ministry" },
+        { title: "Come Together" },
+        { title: "Choir Auditions" },
+        { title: "Elections" }
+    ];
+    
+    let allProgramme = adminProgrammes.length > 0 ? adminProgrammes : defaults;
+    
+    list.innerHTML = allProgramme.map(p => `
+        <div class="card"><div class="box"><div class="text">${p.title}</div></div></div>
+    `).join('');
+}
+</script>
+
+<!-- ANNOUNCEMENTS & REPORTS -->
+<section id="announcements" style="background:#f0f4f8;border-top:4px solid #1a365d;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;"><i class="fas fa-bullhorn" style="color:#e53e3e;"></i> Announcements & Reports</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Stay updated with the latest church news</p>
+        <div id="announcement-box" style="margin-top:20px;">
+            <p style="text-align:center;color:#666;font-size:15px;">No announcements at this time. Check back soon!</p>
+        </div>
+    </div>
+</section>
+
+<!-- PASTORS -->
+<section id="pastors-section" style="background:#fff;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;"><i class="fas fa-cross" style="color:#e53e3e;"></i> Our Pastors</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Shepherds of the flock</p>
+        <div id="pastors-box" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:20px;">
+            <p style="text-align:center;color:#666;font-size:15px;grid-column:1/-1;">Pastors will be listed here soon.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRAYER -->
+<section class="prayer" id="prayer" style="background:linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="max-width">
+        <h2 class="title">Prayer Ministry</h2>
+        <p style="text-align:center;margin-bottom:40px;color:#555;max-width:700px;margin-left:auto;margin-right:auto;font-size:16px;">
+            <i class="fas fa-quote-left" style="color:#1a365d;margin-right:10px;"></i>
+            "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God."
+            <br><strong style="color:#1a365d;">— Philippians 4:6</strong>
+        </p>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;" class="prayer-grid">
+        
+        <!-- Prayer Request Form -->
+        <div class="prayer-form-card card-hover" style="background:white;padding:35px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.08);">
+            <div style="display:flex;align-items:center;gap:15px;margin-bottom:25px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #1a365d, #2d4a7c);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-paper-plane" style="color:white;font-size:20px;"></i>
+                </div>
+                <div>
+                    <h3 style="margin:0;color:#1a365d;font-size:22px;">Submit Prayer Request</h3>
+                    <p style="margin:5px 0 0;font-size:13px;color:#888;">We lift every prayer to God</p>
+                </div>
+            </div>
+            <form id="prayerRequestForm" onsubmit="submitPrayerRequest(event)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px;">
+                    <input type="text" id="prayerName" placeholder="Your Name *" required style="padding:14px;border:2px solid #e9ecef;border-radius:10px;font-size:14px;transition:border 0.3s;">
+                    <input type="tel" id="prayerPhone" placeholder="Phone Number" style="padding:14px;border:2px solid #e9ecef;border-radius:10px;font-size:14px;">
+                </div>
+                <input type="email" id="prayerEmail" placeholder="Email Address (optional)" style="width:100%;padding:14px;border:2px solid #e9ecef;border-radius:10px;font-size:14px;margin-bottom:15px;box-sizing:border-box;">
+                
+                <select id="prayerType" style="width:100%;padding:14px;border:2px solid #e9ecef;border-radius:10px;font-size:14px;margin-bottom:15px;color:#555;">
+                    <option value="">Select Prayer Category *</option>
+                    <option value="healing">🕊️ Healing & Health</option>
+                    <option value="family">👨‍👩‍👧‍👦 Family & Relationships</option>
+                    <option value="provision">💰 Provision & Employment</option>
+                    <option value="salvation">✝️ Salvation & Spiritual Growth</option>
+                    <option value="protection">🛡️ Protection & Safety</option>
+                    <option value="peace">🕊️ Peace & Comfort</option>
+                    <option value="guidance">🧭 Guidance & Direction</option>
+                    <option value="ministry">⛪ Church Ministry</option>
+                    <option value="community">🌍 Community & Nation</option>
+                    <option value="other">📝 Other</option>
+                </select>
+                
+                <textarea id="prayerRequest" placeholder="Share your prayer request with us..." required style="width:100%;height:120px;padding:14px;border:2px solid #e9ecef;border-radius:10px;margin-bottom:15px;resize:vertical;font-size:14px;font-family:inherit;"></textarea>
+                
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+                    <input type="checkbox" id="prayerPublic" style="width:18px;height:18px;accent-color:#1a365d;">
+                    <label for="prayerPublic" style="font-size:13px;color:#666;">Share with congregation (otherwise kept private)</label>
+                </div>
+                
+                <button type="submit" class="btn-pro-secondary" style="width:100%;">
+                    <i class="fas fa-praying-hands"></i> Submit Prayer Request
+                </button>
+            </form>
+        </div>
+        
+        <!-- Prayer Info & Urgent Requests -->
+        <div class="prayer-info-card" style="display:flex;flex-direction:column;gap:20px;">
+            <div style="background:white;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.05);" class="card-hover">
+                <div style="display:flex;align-items:center;gap:15px;margin-bottom:20px;">
+                    <div style="width:45px;height:45px;background:linear-gradient(135deg, #e53e3e, #c53030);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-heart" style="color:white;"></i>
+                    </div>
+                    <h3 style="margin:0;color:#1a365d;font-size:18px;">Prayer Warriors</h3>
+                </div>
+                <p style="font-size:13px;color:#666;margin-bottom:15px;">Our dedicated prayer team prays for the church and community daily. Join our fellowship of prayer.</p>
+                
+                <h4 style="margin:15px 0 10px;color:#e53e3e;font-size:14px;">
+                    <i class="fas fa-clock"></i> Prayer Chain
+                </h4>
+                <p style="font-size:13px;color:#666;">Join our prayer chain. Contact the church office for details.</p>
+                <a href="#prayerRequestForm" onclick="document.getElementById('prayerName').focus();" style="display:inline-block;margin-top:10px;background:#e53e3e;color:white;padding:8px 15px;border-radius:20px;text-decoration:none;font-size:12px;">
+                    <i class="fas fa-plus"></i> Submit Prayer Request
+                </a>
+            </div>
+            
+            <div style="background:linear-gradient(135deg, #1a365d, #2d4a7c);padding:25px;border-radius:15px;color:white;" class="card-hover">
+                <h4 style="margin:0 0 15px;font-size:16px;">
+                    <i class="fas fa-fire"></i> Urgent Prayer Needs
+                </h4>
+                <div id="urgentPrayers" style="max-height:150px;overflow-y:auto;">
+                    <p style="font-size:13px;opacity:0.8;">Loading prayer requests...</p>
+                </div>
+                <a href="#prayerRequestForm" onclick="document.getElementById('prayerName').focus();" style="display:inline-block;margin-top:15px;background:#e53e3e;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:500;">
+                    <i class="fas fa-praying-hands"></i> Submit Prayer Request
+                </a>
+            </div>
+        </div>
+        
+        </div>
+        
+        <!-- Additional Prayer Resources -->
+        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:25px;margin-top:40px;" class="prayer-resources">
+        
+        <div style="background:white;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.05);text-align:center;" class="card-hover">
+            <div style="width:60px;height:60px;background:linear-gradient(135deg, #ffd700, #ffb700);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;">
+                <i class="fas fa-bible" style="font-size:24px;color:#1a365d;"></i>
+            </div>
+            <h4 style="color:#1a365d;margin:0 0 10px;">Daily Devotional</h4>
+            <p style="font-size:13px;color:#666;margin-bottom:15px;">Start your day with God's Word. Join our daily morning prayer at <strong>6:00 AM</strong>.</p>
+            <a href="#devotionals" class="btn-pro" style="font-size:12px;padding:10px 20px;"><i class="fas fa-book-open"></i> Read Devotional</a>
+        </div>
+        
+        <div style="background:white;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.05);text-align:center;" class="card-hover">
+            <div style="width:60px;height:60px;background:linear-gradient(135deg, #e53e3e, #c53030);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;">
+                <i class="fas fa-fire" style="font-size:24px;color:white;"></i>
+            </div>
+            <h4 style="color:#1a365d;margin:0 0 10px;">Week of Prayer</h4>
+            <p style="font-size:13px;color:#666;margin-bottom:15px;">Join us for our annual Week of Prayer. Experience spiritual revival and renewal.</p>
+            <a href="#programmes" class="btn-pro" style="font-size:12px;padding:10px 20px;"><i class="fas fa-calendar"></i> View Schedule</a>
+        </div>
+        
+        <div style="background:white;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.05);text-align:center;" class="card-hover">
+            <div style="width:60px;height:60px;background:linear-gradient(135deg, #27ae60, #1e8449);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;">
+                <i class="fas fa-clock" style="font-size:24px;color:white;"></i>
+            </div>
+            <h4 style="color:#1a365d;margin:0 0 10px;">Prayer Times</h4>
+            <p style="font-size:13px;color:#666;">
+                <strong>Morning:</strong> 6:00 - 7:00 AM<br>
+                <strong>Evening:</strong> 6:00 - 7:00 PM<br>
+                <strong>Friday:</strong> 6:00 - 9:00 PM
+            </p>
+        </div>
+        
+        </div>
+        
+        <style>
+        @media(max-width: 992px) {
+            .prayer-grid { grid-template-columns: 1fr !important; }
+            .prayer-resources { grid-template-columns: 1fr !important; }
+        }
+        </style>
+    </div>
+</section>
+
+<script>
+function submitPrayerRequest(e) {
+    e.preventDefault();
+    const prayer = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}),
+        name: document.getElementById('prayerName').value,
+        phone: document.getElementById('prayerPhone').value,
+        type: document.getElementById('prayerType').value,
+        request: document.getElementById('prayerRequest').value,
+        isPublic: document.getElementById('prayerPublic').checked,
+        urgent: document.getElementById('prayerType').value === 'healing' || document.getElementById('prayerType').value === 'protection',
+        answered: false
+    };
+    
+    const prayers = JSON.parse(localStorage.getItem('prayerRequests')) || [];
+    prayers.unshift(prayer);
+    localStorage.setItem('prayerRequests', JSON.stringify(prayers));
+    
+    alert('Prayer request submitted! Our prayer team will pray for you.');
+    document.getElementById('prayerRequestForm').reset();
+    renderPrayers();
+}
+
+function renderPrayers() {
+    const prayers = JSON.parse(localStorage.getItem('prayerRequests')) || [];
+    const container = document.getElementById('urgentPrayers');
+    
+    const typeLabels = {
+        healing: 'Healing',
+        family: 'Family',
+        provision: 'Provision',
+        salvation: 'Salvation',
+        protection: 'Protection',
+        peace: 'Peace',
+        guidance: 'Guidance',
+        ministry: 'Ministry',
+        community: 'Community',
+        other: 'Other'
+    };
+    
+    if (prayers.length === 0) {
+        container.innerHTML = '<p style="font-size:13px;color:#666;">No urgent prayer requests at this time.</p>';
+        return;
+    }
+    
+    container.innerHTML = prayers.slice(0, 5).map(p => '
+        <div style="background:' + (p.urgent ? '#fdf2f2' : '#f8f9fa') + ';padding:10px;border-radius:5px;margin-bottom:8px;border-left:3px solid ' + (p.urgent ? '#c0392b' : '#1a365d') + ';">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12px;">' + p.name + '</strong>
+                <span style="font-size:10px;color:#666;">' + typeLabels[p.type] + '</span>
+            </div>
+            <p style="font-size:12px;margin:5px 0;">' + p.request.substring(0, 80) + (p.request.length > 80 ? '...' : '') + '</p>
+            <small style="color:#999;">' + p.date + '</small>
+        </div>
+    ').join('');
+    
+    container.innerHTML += '<button onclick="localStorage.removeItem(\'prayerRequests\');renderPrayers();" style="font-size:11px;color:#999;background:none;border:none;cursor:pointer;margin-top:5px;">Clear all</button>';
+}
+</script>
+
+<!-- CALENDAR -->
+<section class="calendar" id="calendar">
+    <div class="max-width">
+        <h2 class="title">Church Calendar</h2>
+        <p style="text-align:center;margin-bottom:20px;">Stay updated with our church events, programmes, and activities</p>
+        
+        <!-- Admin Add Event Button (visible only when logged in as admin) -->
+        <div id="adminEventBtn" style="text-align:center;margin-bottom:20px;display:none;">
+            <button onclick="showAdminEventForm()" style="background:#e74c3c;color:white;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;font-weight:bold;">
+                <i class="fas fa-plus"></i> Add Church Event
+            </button>
+        </div>
+        
+        <!-- Add Event Form (Admin Only - Hidden) -->
+        <div id="adminEventForm" style="display:none;background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);margin-bottom:20px;">
+            <h4 style="color:#1a365d;margin-top:0;">➕ Add Church Event</h4>
+            <form id="addEventForm" onsubmit="addCalendarEvent(event)" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:10px;max-width:800px;margin:0 auto;text-align:left;">
+                <input type="text" id="eventTitle" placeholder="Event Title *" required style="padding:10px;border:1px solid #ddd;border-radius:5px;">
+                <input type="date" id="eventDate" required style="padding:10px;border:1px solid #ddd;border-radius:5px;">
+                <input type="time" id="eventTime" placeholder="Time" style="padding:10px;border:1px solid #ddd;border-radius:5px;">
+                <select id="eventCategory" style="padding:10px;border:1px solid #ddd;border-radius:5px;">
+                    <option value="worship">✝️ Worship Service</option>
+                    <option value="youth">👥 Youth Programme</option>
+                    <option value="children">👶 Children's Ministry</option>
+                    <option value="fellowship">🤝 Fellowship</option>
+                    <option value="outreach">🌍 Community Outreach</option>
+                    <option value="prayer">🙏 Prayer Meeting</option>
+                    <option value="special">🎉 Special Event</option>
+                    <option value="other">📝 Other</option>
+                </select>
+                <button type="submit" style="background:#27ae60;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;">Add Event</button>
+                <button type="button" onclick="hideAdminEventForm()" style="background:#999;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;">Cancel</button>
+            </form>
+        </div>
+        
+        <!-- Calendar Controls -->
+        <div style="display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:20px;">
+            <button onclick="changeMonth(-1)" style="background:#1a365d;color:white;padding:10px 15px;border:none;border-radius:5px;cursor:pointer;">
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <h3 id="currentMonth" style="margin:0;min-width:200px;text-align:center;"></h3>
+            <button onclick="changeMonth(1)" style="background:#1a365d;color:white;padding:10px 15px;border:none;border-radius:5px;cursor:pointer;">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+        
+        <!-- Calendar Grid -->
+        <div style="background:white;padding:15px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+            <div style="display:grid;grid-template-columns:repeat(7, 1fr);text-align:center;margin-bottom:10px;">
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Sun</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Mon</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Tue</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Wed</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Thu</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Fri</div>
+                <div style="font-weight:bold;color:#1a365d;padding:8px;">Sat</div>
+            </div>
+            <div id="calendarDays" style="display:grid;grid-template-columns:repeat(7, 1fr);gap:5px;">
+            </div>
+        </div>
+        
+        <!-- Upcoming Events Sidebar -->
+        <div style="background:white;padding:15px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+            <h3 style="color:#1a365d;margin-top:0;">📅 Upcoming Events</h3>
+            <div id="calendarEventsList" style="max-height:400px;overflow-y:auto;">
+            </div>
+        </div>
+        
+        </div>
+        
+        <!-- Admin Note -->
+        <div style="background:#f8f9fa;padding:20px;border-radius:10px;margin-top:20px;text-align:center;">
+            <p style="font-size:13px;color:#666;"> church administrators can add events through the <strong>Admin Panel</strong></p>
+        </div>
+        
+        <!-- Legend -->
+        <div style="display:flex;justify-content:center;gap:20px;margin-top:20px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:15px;height:15px;background:#1a365d;border-radius:3px;"></span><small>Worship</small></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:15px;height:15px;background:#e74c3c;border-radius:3px;"></span><small>Youth</small></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:15px;height:15px;background:#27ae60;border-radius:3px;"></span><small>Children</small></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:15px;height:15px;background:#f39c12;border-radius:3px;"></span><small>Prayer</small></div>
+            <div style="display:flex;align-items:center;gap:5px;"><span style="width:15px;height:15px;background:#9b59b6;border-radius:3px;"></span><small>Outreach</small></div>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+let currentDate = new Date();
+let currentMonth = currentDate.getMonth();
+let currentYear = currentDate.getFullYear();
+
+const eventColors = {
+    worship: '#1a365d',
+    youth: '#e74c3c',
+    children: '#27ae60',
+    fellowship: '#f39c12',
+    outreach: '#9b59b6',
+    prayer: '#3498db',
+    other: '#7f8c8d'
+};
+
+function renderCalendar() {
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    document.getElementById('currentMonth').textContent = monthNames[currentMonth] + ' ' + currentYear;
+    
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+    
+    let html = '';
+    
+    // Empty cells for days before first of month
+    for (let i = 0; i < firstDay; i++) {
+        html += '<div style="padding:10px;min-height:60px;background:#f0f0f0;border-radius:5px;"></div>';
+    }
+    
+    // Days of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = currentYear + '-' + String(currentMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        const events = getEventsForDate(dateStr);
+        const isToday = today.getDate() === day && today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+        
+        html += '<div style="padding:5px;min-height:60px;background:' + (isToday ? '#e8f4fd' : '#fff') + ';border:1px solid #ddd;border-radius:5px;' + (isToday ? 'border:2px solid #1a365d;' : '') + '">';
+        html += '<div style="font-weight:bold;color:#1a365d;">' + day + '</div>';
+        
+        events.forEach(event => {
+            const color = eventColors[event.category] || '#1a365d';
+            html += '<div style="background:' + color + ';color:white;padding:2px 5px;border-radius:3px;font-size:10px;margin-top:2px;cursor:pointer;" onclick="alert(\'' + event.title + '\\n' + event.time + '\\n' + event.description + '\')">' + event.title.substring(0, 12) + '</div>';
+        });
+        
+        html += '</div>';
+    }
+    
+    document.getElementById('calendarDays').innerHTML = html;
+    renderUpcomingEvents();
+}
+
+function renderUpcomingEvents() {
+    const events = getAllEvents();
+    const today = new Date().toISOString().split('T')[0];
+    const upcoming = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10);
+    
+    if (upcoming.length === 0) {
+        document.getElementById('calendarEventsList').innerHTML = '<p style="color:#666;font-size:13px;">No upcoming events. Add one below!</p>';
+        return;
+    }
+    
+    document.getElementById('calendarEventsList').innerHTML = upcoming.map(event => {
+        const color = eventColors[event.category] || '#1a365d';
+        const date = new Date(event.date);
+        const day = date.getDate();
+        const month = date.toLocaleDateString('en-US', {month: 'short'});
+        
+        return '<div style="display:flex;gap:10px;padding:10px;border-bottom:1px solid #eee;align-items:center;">' +
+            '<div style="background:' + color + ';color:white;padding:8px;border-radius:5px;text-align:center;min-width:50px;">' +
+            '<div style="font-size:18px;font-weight:bold;">' + day + '</div>' +
+            '<div style="font-size:10px;">' + month + '</div>' +
+            '</div>' +
+            '<div style="flex:1;">' +
+            '<div style="font-weight:bold;font-size:13px;">' + event.title + '</div>' +
+            '<div style="font-size:11px;color:#666;">⏰ ' + event.time + '</div>' +
+            '</div>' +
+            '</div>';
+    }).join('');
+}
+
+function getEventsForDate(dateStr) {
+    const adminEvents = JSON.parse(localStorage.getItem('events')) || [];
+    const clientEvents = JSON.parse(localStorage.getItem('churchEvents')) || [];
+    return [...adminEvents, ...clientEvents].filter(e => e.date === dateStr);
+}
+
+function getAllEvents() {
+    const adminEvents = JSON.parse(localStorage.getItem('events')) || [];
+    const clientEvents = JSON.parse(localStorage.getItem('churchEvents')) || [];
+    return [...adminEvents, ...clientEvents];
+}
+
+function addCalendarEvent(e) {
+    e.preventDefault();
+    const event = {
+        id: Date.now(),
+        title: document.getElementById('eventTitle').value,
+        date: document.getElementById('eventDate').value,
+        time: document.getElementById('eventTime').value || 'TBD',
+        category: document.getElementById('eventCategory').value,
+        description: 'Church event'
+    };
+    
+    const events = JSON.parse(localStorage.getItem('churchEvents')) || [];
+    events.push(event);
+    localStorage.setItem('churchEvents', JSON.stringify(events));
+    
+    alert('Event added successfully!');
+    document.getElementById('addEventForm').reset();
+    renderCalendar();
+}
+
+function changeMonth(delta) {
+    currentMonth += delta;
+    if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+    } else if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+    }
+    renderCalendar();
+}
+
+// Check if admin is logged in
+if (localStorage.getItem('adminLoggedIn') === 'true') {
+    const btn = document.getElementById('adminEventBtn');
+    if (btn) btn.style.display = 'block';
+}
+
+function showAdminEventForm() {
+    document.getElementById('adminEventForm').style.display = 'block';
+    document.getElementById('adminEventBtn').style.display = 'none';
+}
+
+function hideAdminEventForm() {
+    document.getElementById('adminEventForm').style.display = 'none';
+    document.getElementById('adminEventBtn').style.display = 'block';
+}
+</script>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;">Photo Gallery</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Capturing moments of worship, fellowship, and ministry</p>
+        
+        <!-- Category Filters -->
+        <div class="gallery-filters" style="display:flex;justify-content:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;padding:0 10px;">
+            <button class="gallery-filter active" data-filter="all" onclick="filterGallery('all', this)" style="padding:8px 12px;font-size:12px;">📷 All</button>
+            <button class="gallery-filter" data-filter="worship" onclick="filterGallery('worship', this)" style="padding:8px 12px;font-size:12px;">✝️ Worship</button>
+            <button class="gallery-filter" data-filter="choir" onclick="filterGallery('choir', this)" style="padding:8px 12px;font-size:12px;">🎵 Choir</button>
+            <button class="gallery-filter" data-filter="youth" onclick="filterGallery('youth', this)" style="padding:8px 12px;font-size:12px;">👥 Youth</button>
+            <button class="gallery-filter" data-filter="children" onclick="filterGallery('children', this)" style="padding:8px 12px;font-size:12px;">👶 Children</button>
+            <button class="gallery-filter" data-filter="outreach" onclick="filterGallery('outreach', this)" style="padding:8px 12px;font-size:12px;">🌍 Community</button>
+            <button class="gallery-filter" data-filter="uploaded" onclick="filterGallery('uploaded', this)" style="background:#1a365d;color:white;padding:8px 12px;font-size:12px;">📤 My Uploads</button>
+        </div>
+        
+        <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .gallery-item { transition: transform 0.3s ease; }
+        .gallery-item:hover { transform: scale(1.02); }
+        </style>
+        
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:15px;">
+            
+            <!-- Worship Section -->
+            <div class="gallery-item" data-category="worship" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Screenshot%202026-03-27%20233713.png" alt="Morning Worship" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Morning Worship Service</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="worship" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Screenshot%202026-03-27%20213430.png" alt="Bible Study" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Bible Study Session</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="worship" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/bible%20discussion.jpg" alt="Fellowship" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Fellowship Meeting</p>
+                </div>
+            </div>
+            
+            <!-- Choir Section -->
+            <div class="gallery-item" data-category="choir" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Double%20circular%20rose%20purple%20choir%20dresses.jpg" alt="Church Choir" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Church Choir</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="choir" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/download%20(7).jpg" alt="Youth Choir" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Youth Choir</p>
+                </div>
+            </div>
+            
+            <!-- Youth Section -->
+            <div class="gallery-item" data-category="youth" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/ambassadors.jpg" alt="Ambassadors" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Ambassadors Club</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="youth" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/pathfinder.jpg" alt="Pathfinders" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Pathfinder Club</p>
+                </div>
+            </div>
+            
+            <!-- Children Section -->
+            <div class="gallery-item" data-category="children" style="position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <img src="images/Senegal.jpg" alt="Adventurers" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+                <div class="gallery-overlay" style="position:absolute;bottom:0;left:0;right:0;background:rgba(26,54,93,0.85);padding:10px;color:white;text-align:center;">
+                    <p style="margin:0;font-size:12px;">Adventurers Club</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- User Uploaded Photos Container (integrated into main grid) -->
+        
+        <!-- Add Photo Button (Below Photos) -->
+        <div style="text-align:center;margin-top:30px;padding:20px;background:#f8f9fa;border-radius:10px;">
+            <p style="margin-bottom:15px;color:#666;">Have photos to share?</p>
+            <button onclick="document.getElementById('photoUpload').click()" style="background:#27ae60;color:white;padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:14px;font-weight:bold;">
+                <i class="fas fa-plus"></i> Add Your Photo
+            </button>
+            <input type="file" id="photoUpload" accept="image/*" multiple style="display:none;" onchange="handlePhotoUpload(event)">
+        </div>
+        
+        <!-- Lightbox Modal -->
+        <div id="lightbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:1000;align-items:center;justify-content:center;" onclick="closeLightbox()">
+            <span style="position:absolute;top:20px;right:30px;font-size:40px;color:white;cursor:pointer;">&times;</span>
+            <img id="lightboxImg" src="" style="max-width:90%;max-height:90%;border-radius:5px;">
+            <p id="lightboxCaption" style="position:absolute;bottom:30px;color:white;text-align:center;"></p>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+// Load uploaded photos on page load
+document.addEventListener('DOMContentLoaded', loadUserPhotos);
+
+function filterGallery(category, btn) {
+    document.querySelectorAll('.gallery-filter').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+    
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        let show = false;
+        if (category === 'all') {
+            show = true;
+        } else if (category === 'uploaded') {
+            show = item.dataset.userUpload === 'true';
+        } else {
+            show = item.dataset.category === category;
+        }
+        
+        if (show) {
+            item.style.display = 'block';
+            item.style.animation = 'fadeIn 0.4s ease';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+function openLightbox(imgSrc, caption) {
+    document.getElementById('lightboxImg').src = imgSrc;
+    document.getElementById('lightboxCaption').textContent = caption;
+    document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+}
+
+function handlePhotoUpload(e) {
+    const files = e.target.files;
+    if (files.length > 0) {
+        let userPhotos = JSON.parse(localStorage.getItem('userGalleryPhotos')) || [];
+        
+        Array.from(files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const caption = prompt('Enter photo description:', 'Church Event') || 'Church Event';
+                const category = prompt('Choose category (worship, choir, youth, children, outreach):', 'worship') || 'worship';
+                const validCategories = ['worship', 'choir', 'youth', 'children', 'outreach'];
+                const cat = validCategories.includes(category.toLowerCase()) ? category.toLowerCase() : 'outreach';
+                
+                const photoData = {
+                    id: Date.now() + Math.random(),
+                    src: event.target.result,
+                    caption: caption,
+                    category: cat,
+                    date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})
+                };
+                userPhotos.push(photoData);
+                localStorage.setItem('userGalleryPhotos', JSON.stringify(userPhotos));
+                loadUserPhotos();
+                alert('Photo added to "' + cat + '" category!');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+}
+
+function loadUserPhotos() {
+    const userPhotos = JSON.parse(localStorage.getItem('userGalleryPhotos')) || [];
+    const grid = document.getElementById('galleryGrid');
+    let existing = grid.querySelectorAll('.gallery-item[data-user-upload="true"]');
+    existing.forEach(el => el.remove());
+    
+    userPhotos.forEach((photo, index) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.dataset.category = photo.category;
+        div.dataset.userUpload = 'true';
+        div.innerHTML = `
+            <img src="${photo.src}" alt="${photo.caption}" style="width:100%;height:180px;object-fit:cover;cursor:pointer;" onclick="openLightbox(this.src, this.alt)">
+            <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(39,174,96,0.9);padding:10px;color:white;text-align:center;">
+                <p style="margin:0;font-size:12px;">${photo.caption}</p>
+                <small style="font-size:10px;">${photo.date}</small>
+            </div>
+            <button onclick="deleteUserPhoto(${index})" style="position:absolute;top:8px;right:8px;background:#c0392b;color:white;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-times"></i></button>
+        `;
+        grid.appendChild(div);
+    });
+}
+
+function deleteUserPhoto(index) {
+    if (!confirm('Delete this photo?')) return;
+    let userPhotos = JSON.parse(localStorage.getItem('userGalleryPhotos')) || [];
+    userPhotos.splice(index, 1);
+    localStorage.setItem('userGalleryPhotos', JSON.stringify(userPhotos));
+    loadUserPhotos();
+}
+</script>
+
+<!-- GROUPS -->
+<section class="groups" id="groups" style="background:#f0f4f8;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;">Church Groups & Ministries</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Join a group and grow in fellowship</p>
+        
+        <!-- Join/Create Group Buttons -->
+        <div style="text-align:center;margin-bottom:25px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+            <button onclick="showJoinGroupModal()" style="background:#1a365d;color:white;padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:14px;font-weight:bold;">
+                <i class="fas fa-user-plus"></i> Join a Group
+            </button>
+            <button onclick="showCreateGroupModal()" style="background:#1a365d;color:white;padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:14px;font-weight:bold;">
+                <i class="fas fa-plus-circle"></i> Create New Group
+            </button>
+        </div>
+        
+        <!-- Admin Groups from CMS -->
+        <div id="adminGroupsList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:15px;margin-top:20px;"></div>
+        
+        <div class="groups-content" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:15px;">
+        
+        <!-- Cell Groups -->
+        <div class="group-card" style="background:white;padding:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);overflow:hidden;">
+            <div style="background:#1a365d;padding:15px;color:white;text-align:center;">
+                <i class="fas fa-users" style="font-size:30px;"></i>
+                <h3 style="margin:10px 0 0;">Cell Groups</h3>
+            </div>
+            <div style="padding:15px;">
+                <p style="font-size:13px;">Small fellowship groups meeting in homes for Bible study, prayer, and fellowship.</p>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:12px;"><strong>Meeting:</strong> Every Sabbath afternoon</p>
+                    <p style="font-size:12px;"><strong>Contact:</strong> Elder on duty</p>
+                </div>
+                <button onclick="toggleGroupInfo(this)" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;width:100%;">View Details</button>
+                <button onclick="joinGroup('Cell Groups')" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:5px;width:100%;">Join This Group</button>
+                <div class="group-info" style="display:none;font-size:12px;text-align:left;margin-top:10px;">
+                    <p><strong>Purpose:</strong> To fellowship and grow together</p>
+                    <p><strong>Activities:</strong> Bible study, prayer, sharing</p>
+                    <p><strong>How to Join:</strong> Contact your cell leader</p>
+                    <p><em>"Not giving up meeting together..." - Hebrews 10:25</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pathfinder Club -->
+        <div class="group-card" style="background:white;padding:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);overflow:hidden;">
+            <div style="background:#1a365d;padding:15px;color:white;text-align:center;">
+                <i class="fas fa-compass" style="font-size:30px;"></i>
+                <h3 style="margin:10px 0 0;">Pathfinder Club</h3>
+            </div>
+            <div style="padding:15px;">
+                <p style="font-size:13px;">Youth adventure club for ages 10-15. Building character through outdoor activities.</p>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:12px;"><strong>Age:</strong> 10-15 years</p>
+                    <p style="font-size:12px;"><strong>Meeting:</strong> Saturday mornings</p>
+                </div>
+                <button onclick="toggleGroupInfo(this)" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;width:100%;">View Details</button>
+                <button onclick="joinGroup('Pathfinder Club')" style="background:#27ae60;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:5px;width:100%;">Join This Group</button>
+                <div class="group-info" style="display:none;font-size:12px;text-align:left;margin-top:10px;">
+                    <p><strong>Mission:</strong> To develop physical, mental, and spiritual growth</p>
+                    <p><strong>Activities:</strong> Camping, hiking, outreach, awards</p>
+                    <p><strong>How to Join:</strong> Register at church office</p>
+                    <p><em>"I can do all things through Christ." - Philippians 4:13</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Choir Groups -->
+        <div class="group-card" style="background:white;padding:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);overflow:hidden;">
+            <div style="background:#1a365d;padding:15px;color:white;text-align:center;">
+                <i class="fas fa-music" style="font-size:30px;"></i>
+                <h3 style="margin:10px 0 0;">Choir Groups</h3>
+            </div>
+            <div style="padding:15px;">
+                <p style="font-size:13px;">Music ministry for worship. Various choirs for all ages.</p>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:12px;"><strong>Groups:</strong> Church, Youth, Children</p>
+                    <p style="font-size:12px;"><strong>Rehearsal:</strong> Wednesday 5 PM</p>
+                </div>
+                <button onclick="toggleGroupInfo(this)" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;width:100%;">View Details</button>
+                <button onclick="joinGroup('Choir Groups')" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:5px;width:100%;">Join This Group</button>
+                <div class="group-info" style="display:none;font-size:12px;text-align:left;margin-top:10px;">
+                    <p><strong>Purpose:</strong> To lead in worship through music</p>
+                    <p><strong>Requirement:</strong> Willing to learn and serve</p>
+                    <p><strong>How to Join:</strong> Contact choir coordinator</p>
+                    <p><em>"Make a joyful noise to the Lord." - Psalm 100:1</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Outreach -->
+        <div class="group-card" style="background:white;padding:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);overflow:hidden;">
+            <div style="background:#1a365d;padding:15px;color:white;text-align:center;">
+                <i class="fas fa-hands-helping" style="font-size:30px;"></i>
+                <h3 style="margin:10px 0 0;">Community Outreach</h3>
+            </div>
+            <div style="padding:15px;">
+                <p style="font-size:13px;">Serving the local community through various outreach programmes.</p>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    <p style="font-size:12px;"><strong>Activities:</strong> Charity, health, education</p>
+                    <p style="font-size:12px;"><strong>Contact:</strong> Outreach coordinator</p>
+                </div>
+                <button onclick="toggleGroupInfo(this)" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;width:100%;">View Details</button>
+                <button onclick="joinGroup('Community Outreach')" style="background:#1a365d;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:5px;width:100%;">Join This Group</button>
+                <div class="group-info" style="display:none;font-size:12px;text-align:left;margin-top:10px;">
+                    <p><strong>Mission:</strong> To show Christ's love in action</p>
+                    <p><strong>Programmes:</strong> Feeding, health screening, education</p>
+                    <p><strong>How to Join:</strong> Sign up at church office</p>
+                    <p><em>"Whatever you did for one of the least of these, you did for Me." - Matthew 25:40</em></p>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+        
+        <!-- Groups Modal -->
+        <div id="groupModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+            <div style="background:white;padding:25px;border-radius:10px;max-width:450px;width:90%;max-height:90vh;overflow-y:auto;">
+                <span onclick="closeGroupModal()" style="position:absolute;top:15px;right:20px;font-size:25px;cursor:pointer;">&times;</span>
+                <h3 id="groupModalTitle" style="color:#1a365d;margin-bottom:15px;"></h3>
+                <div id="groupModalContent"></div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+function toggleGroupInfo(btn) {
+    const info = btn.nextElementSibling;
+    if (info.style.display === 'none') {
+        info.style.display = 'block';
+        btn.textContent = 'Hide Details';
+    } else {
+        info.style.display = 'none';
+        btn.textContent = 'View Details';
+    }
+}
+
+function joinGroup(groupName) {
+    const name = prompt('Enter your name to join ' + groupName + ':');
+    if (name) {
+        const joinData = { group: groupName, name: name, date: new Date().toLocaleDateString() };
+        const joins = JSON.parse(localStorage.getItem('groupJoins')) || [];
+        joins.push(joinData);
+        localStorage.setItem('groupJoins', JSON.stringify(joins));
+        alert('Thank you! You have joined ' + groupName + '. The group leader will contact you.');
+    }
+}
+
+function showJoinGroupModal() {
+    document.getElementById('groupModalTitle').textContent = 'Join a Group';
+    document.getElementById('groupModalContent').innerHTML = `
+        <form onsubmit="submitJoinGroup(event)">
+            <select id="joinGroupSelect" required style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+                <option value="">Select a Group</option>
+                <option value="Cell Groups">Cell Groups</option>
+                <option value="Pathfinder Club">Pathfinder Club</option>
+                <option value="Choir Groups">Choir Groups</option>
+                <option value="Community Outreach">Community Outreach</option>
+            </select>
+            <input type="text" id="joinName" placeholder="Your Name" required style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+            <input type="text" id="joinPhone" placeholder="Phone Number" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+            <button type="submit" style="background:#1a365d;color:white;padding:10px;width:100%;border:none;border-radius:5px;cursor:pointer;">Submit Request</button>
+        </form>
+    `;
+    document.getElementById('groupModal').style.display = 'flex';
+}
+
+function showCreateGroupModal() {
+    document.getElementById('groupModalTitle').textContent = 'Create New Group';
+    document.getElementById('groupModalContent').innerHTML = `
+        <form onsubmit="submitCreateGroup(event)">
+            <input type="text" id="newGroupName" placeholder="Group Name *" required style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+            <select id="newGroupType" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+                <option value="fellowship">Fellowship</option>
+                <option value="ministry">Ministry</option>
+                <option value="outreach">Outreach</option>
+                <option value="youth">Youth</option>
+                <option value="other">Other</option>
+            </select>
+            <textarea id="newGroupDesc" placeholder="Group Description" style="width:100%;height:60px;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;"></textarea>
+            <input type="text" id="newGroupLeader" placeholder="Leader Name *" required style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+            <input type="text" id="newGroupContact" placeholder="Contact Phone" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;border-radius:5px;">
+            <button type="submit" style="background:#27ae60;color:white;padding:10px;width:100%;border:none;border-radius:5px;cursor:pointer;">Submit Request</button>
+        </form>
+    `;
+    document.getElementById('groupModal').style.display = 'flex';
+}
+
+function submitJoinGroup(e) {
+    e.preventDefault();
+    const joinData = {
+        group: document.getElementById('joinGroupSelect').value,
+        name: document.getElementById('joinName').value,
+        phone: document.getElementById('joinPhone').value,
+        date: new Date().toLocaleDateString()
+    };
+    const joins = JSON.parse(localStorage.getItem('groupJoins')) || [];
+    joins.push(joinData);
+    localStorage.setItem('groupJoins', JSON.stringify(joins));
+    alert('Request submitted! The group leader will contact you.');
+    closeGroupModal();
+}
+
+function submitCreateGroup(e) {
+    e.preventDefault();
+    const groupData = {
+        name: document.getElementById('newGroupName').value,
+        type: document.getElementById('newGroupType').value,
+        description: document.getElementById('newGroupDesc').value,
+        leader: document.getElementById('newGroupLeader').value,
+        contact: document.getElementById('newGroupContact').value,
+        date: new Date().toLocaleDateString()
+    };
+    const groups = JSON.parse(localStorage.getItem('newGroupRequests')) || [];
+    groups.push(groupData);
+    localStorage.setItem('newGroupRequests', JSON.stringify(groups));
+    alert('Request submitted! An admin will review your group proposal.');
+    closeGroupModal();
+}
+
+function closeGroupModal() {
+    document.getElementById('groupModal').style.display = 'none';
+}
+
+function renderAdminGroups() {
+    const container = document.getElementById('adminGroupsList');
+    const adminGroups = JSON.parse(localStorage.getItem('groups')) || [];
+    
+    if (adminGroups.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    container.innerHTML = adminGroups.map(g => `
+        <div class="group-card" style="background:white;padding:0;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);overflow:hidden;">
+            <div style="background:#1a365d;padding:15px;color:white;text-align:center;">
+                <i class="fas fa-users" style="font-size:30px;"></i>
+                <h3 style="margin:10px 0 0;">${g.name}</h3>
+            </div>
+            <div style="padding:15px;">
+                ${g.description ? `<p style="font-size:13px;">${g.description}</p>` : ''}
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;">
+                    ${g.type ? `<p style="font-size:12px;"><strong>Type:</strong> ${g.type}</p>` : ''}
+                    ${g.leader ? `<p style="font-size:12px;"><strong>Leader:</strong> ${g.leader}</p>` : ''}
+                    ${g.contact ? `<p style="font-size:12px;"><strong>Contact:</strong> ${g.contact}</p>` : ''}
+                </div>
+                <button onclick="joinGroup('${g.name}')" style="background:#27ae60;color:white;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;width:100%;">Join This Group</button>
+            </div>
+        </div>
+    `).join('');
+}
+</script>
+
+<!-- DEVOTIONALS -->
+<section class="devotionals" id="devotionals" style="background:#f0f4f8;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;font-size:24px;">Daily Devotionals & Bible Reading Plan</h2>
+        <p style="text-align:center;margin-bottom:15px;color:#1a365d;font-size:13px;">Start your day with God's Word</p>
+        
+        <!-- Bible Reading Plan Link -->
+        <div style="text-align:center;margin-bottom:15px;">
+            <a href="reading-plan.html" style="background:#1a365d;color:white;padding:8px 18px;border-radius:5px;text-decoration:none;font-weight:bold;display:inline-block;font-size:13px;">
+                <i class="fas fa-book-bible"></i> Open Bible Reading Plan
+            </a>
+        </div>
+        
+        <!-- Today's Devotional -->
+        <div id="todayDevotional" style="background:#1a365d;color:white;padding:20px;border-radius:10px;margin-bottom:15px;text-align:center;">
+            <p style="font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:0.8;">Today's Devotional</p>
+            <h3 id="todayTitle" style="font-size:18px;margin:10px 0;">Loading...</h3>
+            <p id="todayVerse" style="font-size:12px;font-style:italic;opacity:0.9;">- </p>
+            <p id="todayMessage" style="font-size:12px;margin-top:10px;line-height:1.4;">...</p>
+        </div>
+        
+        <!-- Devotional Controls -->
+        <div style="display:flex;justify-content:center;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
+            <button onclick="prevDevotional()" style="background:#1a365d;color:white;padding:6px 12px;border:none;border-radius:4px;cursor:pointer;font-size:11px;"><i class="fas fa-chevron-left"></i></button>
+            <select id="devotionalCategory" onchange="filterDevotionals(this.value)" style="padding:6px;border:1px solid #1a365d;border-radius:4px;background:white;font-size:11px;">
+                <option value="all">All</option>
+                <option value="faith">Faith</option>
+                <option value="love">Love</option>
+                <option value="hope">Hope</option>
+                <option value="encouragement">Encouragement</option>
+                <option value="wisdom">Wisdom</option>
+                <option value="peace">Peace</option>
+            </select>
+            <button onclick="nextDevotional()" style="background:#1a365d;color:white;padding:6px 12px;border:none;border-radius:4px;cursor:pointer;font-size:11px;"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <!-- Devotionals Grid -->
+        <div id="devotionalsGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:12px;">
+        </div>
+        
+        <!-- Submit Devotional -->
+        <div style="background:#1a365d;padding:15px;border-radius:8px;margin-top:15px;color:white;">
+            <h4 style="color:white;text-align:center;margin-top:0;font-size:14px;">✍️ Submit a Devotional</h4>
+            <p style="text-align:center;font-size:11px;opacity:0.9;">Share your spiritual insights</p>
+            <form id="devotionalForm" onsubmit="submitDevotional(event)" style="max-width:500px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" id="devotionalTitle" placeholder="Title *" required style="grid-column:span 2;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;">
+                <input type="text" id="devotionalVerse" placeholder="Verse *" required style="padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;">
+                <select id="devotionalCat" style="padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;">
+                    <option value="faith">Faith</option>
+                    <option value="love">Love</option>
+                    <option value="hope">Hope</option>
+                    <option value="encouragement">Encouragement</option>
+                    <option value="wisdom">Wisdom</option>
+                    <option value="peace">Peace</option>
+                </select>
+                <textarea id="devotionalMessage" placeholder="Message..." required style="grid-column:span 2;height:60px;padding:8px;border:1px solid #ddd;border-radius:4px;resize:vertical;font-size:12px;"></textarea>
+                <input type="text" id="devotionalAuthor" placeholder="Your Name *" required style="grid-column:span 2;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:12px;">
+                <button type="submit" style="grid-column:span 2;background:#27ae60;color:white;padding:10px;border:none;border-radius:4px;cursor:pointer;font-size:12px;">Submit</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+const defaultDevotionals = [
+    { title: "Walking in Light", verse: "1 John 1:5", category: "faith", message: "God is light and in Him is no darkness at all. As children of light, we are called to walk in His light and shun all forms of darkness. Let this be a day where you shine for Christ." },
+    { title: "Faithful Promises", verse: "Hebrews 10:23", category: "hope", message: "He who promised is faithful. No matter what circumstances you face, God's promises stand sure. Trust in His unfailing love." },
+    { title: "God's Love", verse: "1 John 4:8", category: "love", message: "God is love. His love for us is infinite and unconditional. Let us love one another as He has loved us." },
+    { title: "Be Strong", verse: "Joshua 1:9", category: "encouragement", message: "Be strong and courageous. Do not be terrified; do not be discouraged, for the LORD your God will be with you wherever you go." },
+    { title: "Ask and Receive", verse: "Matthew 7:7", category: "wisdom", message: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you. God answers prayers!" },
+    { title: "Peace I Leave", verse: "John 14:27", category: "peace", message: "Peace I leave with you, My peace I give you. Do not let your hearts be troubled and do not be afraid." },
+    { title: "Casting Care", verse: "1 Peter 5:7", category: "encouragement", message: "Cast all your anxiety on Him because He cares for you. God is concerned about every detail of your life." },
+    { title: "Greatest Commandment", verse: "Matthew 22:37-38", category: "love", message: "Love the Lord your God with all your heart and with all your soul and with all your mind. Love is the greatest commandment." },
+    { title: "I Can Do All Things", verse: "Philippians 4:13", category: "faith", message: "I can do all things through Christ who strengthens me. With God, all things are possible." },
+    { title: "The Lord's Prayer", verse: "Matthew 6:9-13", category: "faith", message: "Our Father in heaven, hallowed be Your name. Your kingdom come, Your will be done on earth as it is in heaven. Give us this day our daily bread." },
+    { title: "Everlasting Mercy", verse: "Psalm 103:17-18", category: "hope", message: "But from everlasting to everlasting the LORD's mercy is to those who fear Him, and His righteousness to children's children, to those who keep His covenant." },
+    { title: "Guide Me", verse: "Psalm 32:8", category: "wisdom", message: "I will instruct you and teach you in the way you should go; I will guide you with My eye. God leads His children." }
+];
+
+function getAllDevotionals() {
+    const adminDevotionals = JSON.parse(localStorage.getItem('devotionals')) || [];
+    const merged = adminDevotionals.map(d => ({
+        title: d.title || '',
+        verse: d.verse || '',
+        category: 'faith',
+        message: d.text || d.prayer || '',
+        _isAdmin: true
+    }));
+    return [...merged, ...defaultDevotionals];
+}
+
+let devotionals = getAllDevotionals();
+
+let currentDevotionalIndex = 0;
+
+function renderTodaysDevotional() {
+    devotionals = getAllDevotionals();
+    const today = new Date();
+    const index = today.getDate() % devotionals.length;
+    const d = devotionals[index];
+    
+    document.getElementById('todayTitle').textContent = d.title;
+    document.getElementById('todayVerse').textContent = '"' + d.message + '" - ' + d.verse;
+    document.getElementById('todayMessage').textContent = d.message;
+}
+
+function renderDevotionals(filter = 'all') {
+    devotionals = getAllDevotionals();
+    const grid = document.getElementById('devotionalsGrid');
+    const filtered = filter === 'all' ? devotionals : devotionals.filter(d => d.category === filter);
+    
+    grid.innerHTML = filtered.map((d, i) => `
+        <div class="devotional-card" onclick="showDevotional(${i})" style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);border-left:4px solid ${getCategoryColor(d.category)};cursor:pointer;text-align:center;">
+            <p style="font-size:13px;font-weight:bold;color:#1a365d;margin:0 0 5px;">${d.verse}</p>
+            <span style="background:${getCategoryColor(d.category)};color:white;padding:3px 10px;border-radius:10px;font-size:11px;">${d.category.toUpperCase()}</span>
+        </div>
+    `).join('');
+}
+
+function getCategoryColor(cat) {
+    const colors = { faith: '#1a365d', love: '#1a365d', hope: '#1a365d', encouragement: '#1a365d', wisdom: '#1a365d', peace: '#1a365d' };
+    return colors[cat] || '#1a365d';
+}
+
+function prevDevotional() {
+    currentDevotionalIndex = (currentDevotionalIndex - 1 + devotionals.length) % devotionals.length;
+    showDevotional(currentDevotionalIndex);
+}
+
+function nextDevotional() {
+    currentDevotionalIndex = (currentDevotionalIndex + 1) % devotionals.length;
+    showDevotional(currentDevotionalIndex);
+}
+
+function showDevotional(index) {
+    const d = devotionals[index];
+    document.getElementById('todayTitle').textContent = d.title;
+    document.getElementById('todayVerse').textContent = '"' + d.message + '" - ' + d.verse;
+    document.getElementById('todayMessage').textContent = d.message;
+}
+
+function filterDevotionals(cat) {
+    renderDevotionals(cat);
+}
+
+function submitDevotional(e) {
+    e.preventDefault();
+    const newDevotional = {
+        title: document.getElementById('devotionalTitle').value,
+        verse: document.getElementById('devotionalVerse').value,
+        category: document.getElementById('devotionalCat').value,
+        message: document.getElementById('devotionalMessage').value,
+        author: document.getElementById('devotionalAuthor').value
+    };
+    
+    const userDevotionals = JSON.parse(localStorage.getItem('userDevotionals')) || [];
+    userDevotionals.push(newDevotional);
+    localStorage.setItem('userDevotionals', JSON.stringify(userDevotionals));
+    
+    alert('Thank you! Your devotional has been submitted for review.');
+    document.getElementById('devotionalForm').reset();
+}
+</script>
+
+<!-- ELDERS -->
+<section class="elders" id="elders">
+    <div class="max-width">
+        <h2 class="title">Elders Desk</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Church leadership and guidance</p>
+        <div class="elders-info"><p>Contact church elders for admin access.</p></div>
+        <div class="serving-elders-card">
+            <h3>Serving Elders</h3>
+            <div class="elders-grid" id="servingEldersList"></div>
+        </div>
+        <div class="elder-duty-card">
+            <h3>Elder on Duty This Sabbath</h3>
+            <div class="current-elder-duty" id="currentElderDuty"><p>Loading...</p></div>
+        </div>
+    </div>
+</section>
+
+<script>
+function renderElders() {
+    const list = document.getElementById('servingEldersList');
+    const adminElders = JSON.parse(localStorage.getItem('elders')) || [];
+    
+    if (list) {
+        if (adminElders.length === 0) {
+            list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#666;">Elders will be listed here.</p>';
+        } else {
+            list.innerHTML = adminElders.map(e => `
+                <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;border-left:4px solid #1a365d;">
+                    <i class="fas fa-user-tie" style="font-size:40px;color:#1a365d;margin-bottom:10px;"></i>
+                    <h4 style="color:#1a365d;margin:10px 0;">${e.name}</h4>
+                    ${e.role ? `<p style="font-size:13px;color:#666;margin:5px 0;">${e.role}</p>` : ''}
+                    ${e.phone ? `<p style="font-size:12px;color:#666;margin:5px 0;"><i class="fas fa-phone" style="color:#1a365d;"></i> ${e.phone}</p>` : ''}
+                    ${e.email ? `<p style="font-size:12px;color:#666;margin:5px 0;"><i class="fas fa-envelope" style="color:#1a365d;"></i> ${e.email}</p>` : ''}
+                </div>
+            `).join('');
+        }
+    }
+}
+
+function loadElderOnDuty() {
+    const duty = JSON.parse(localStorage.getItem('elderOnDuty'));
+    const dutyEl = document.getElementById('currentElderDuty');
+    if (dutyEl) {
+        if (duty) {
+            dutyEl.innerHTML = `<p><strong>${duty.elderName}</strong> - ${duty.date || ''}</p>${duty.elderPhone ? `<p style="font-size:12px;color:#666;"><i class="fas fa-phone"></i> ${duty.elderPhone}</p>` : ''}`;
+        } else {
+            dutyEl.innerHTML = '<p>No elder assigned.</p>';
+        }
+    }
+}
+</script>
+
+<!-- DEACONRY -->
+<section class="deaconry" id="deaconry">
+    <div class="max-width">
+        <h2 class="title">Deaconry Team</h2>
+        <p style="text-align:center;margin-bottom:20px;">Serving with love and dedication</p>
+        
+        <!-- Deacon on Duty -->
+        <div style="background:linear-gradient(135deg, #1a365d, #2d4a7c);color:white;padding:20px;border-radius:10px;margin-bottom:25px;text-align:center;position:relative;" id="deaconDutyCard">
+            <h3 style="margin-top:0;">👔 Deacon on Duty</h3>
+            <div id="deaconOnDuty" style="font-size:18px;font-weight:bold;">Loading...</div>
+            <p id="deaconContact" style="font-size:13px;opacity:0.9;">Contact: -</p>
+        </div>
+        
+        <!-- Deacons List -->
+        <div id="deaconsList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:20px;">
+        </div>
+        
+    </div>
+</section>
+
+<script>
+function renderDeacons() {
+    const list = document.getElementById('deaconsList');
+    if (!list) return;
+    const adminDeacons = JSON.parse(localStorage.getItem('deacons')) || [];
+    
+    if (adminDeacons.length === 0) {
+        list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#666;">Deacons will be listed here.</p>';
+        return;
+    }
+    
+    list.innerHTML = adminDeacons.map(d => `
+        <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;border-left:4px solid #1a365d;">
+            <i class="fas fa-user-circle" style="font-size:40px;color:#1a365d;margin-bottom:10px;"></i>
+            <h4 style="color:#1a365d;margin:10px 0;">${d.name}</h4>
+            <p style="font-size:13px;color:#666;margin:5px 0;">${d.role}</p>
+            <p style="font-size:12px;color:#666;margin:5px 0;"><i class="fas fa-phone" style="color:#1a365d;"></i> ${d.phone}</p>
+        </div>
+    `).join('');
+}
+
+function loadDeaconOnDuty() {
+    const duty = JSON.parse(localStorage.getItem('deaconOnDuty'));
+    if (duty) {
+        document.getElementById('deaconOnDuty').textContent = duty.name;
+        document.getElementById('deaconContact').textContent = 'Contact: ' + duty.phone + ' (' + duty.role + ')';
+    } else {
+        document.getElementById('deaconOnDuty').textContent = 'No deacon assigned';
+        document.getElementById('deaconContact').textContent = 'Contact: -';
+    }
+}
+</script>
+
+<!-- SERMONS -->
+<section class="sermons" id="sermons">
+    <div class="max-width">
+        <h2 class="title">Sermons</h2>
+        <p style="text-align:center;margin-bottom:20px;">Listen to God's Word</p>
+        
+        <!-- Sermon Buttons -->
+        <div style="text-align:center;margin-bottom:30px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+            <a href="live-stream.html" style="background:#e53e3e;color:white;padding:14px 30px;border:none;border-radius:30px;text-decoration:none;font-size:14px;font-weight:bold;display:inline-block;box-shadow:0 4px 15px rgba(229,62,62,0.3);">
+                <i class="fas fa-video"></i> Watch Live
+            </a>
+            <a href="live-stream.html#add-sermon" style="background:#1a365d;color:white;padding:12px 25px;border:none;border-radius:5px;text-decoration:none;font-size:14px;font-weight:bold;display:inline-block;">
+                <i class="fas fa-plus-circle"></i> Add Sermon
+            </a>
+            <button onclick="showSermonRequestForm()" style="background:#27ae60;color:white;padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:14px;font-weight:bold;">
+                <i class="fas fa-plus"></i> Request Sermon
+            </button>
+        </div>
+        
+        <!-- Sermons List -->
+        <div id="sermonsList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:15px;"></div>
+        
+    </div>
+</section>
+
+<!-- SONGS -->
+<section class="songs" id="songs" style="background:#f0f4f8;">
+    <div class="max-width">
+        <h2 class="title" style="color:#1a365d;">Songs & Hymns</h2>
+        <p style="text-align:center;margin-bottom:20px;color:#1a365d;">Worship through song</p>
+        
+        <!-- Song Buttons -->
+        <div style="text-align:center;margin-bottom:20px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+            <a href="add-song.html" style="background:#1a365d;color:white;padding:12px 25px;border:none;border-radius:5px;text-decoration:none;font-size:14px;font-weight:bold;display:inline-block;">
+                <i class="fas fa-music"></i> Add Song
+            </a>
+            <a href="recorded-sermons.html" style="background:#27ae60;color:white;padding:12px 25px;border:none;border-radius:5px;text-decoration:none;font-size:14px;font-weight:bold;display:inline-block;">
+                <i class="fas fa-headphones"></i> Listen to Songs
+            </a>
+        </div>
+        
+        <!-- Songs List -->
+        <div id="songsList" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:15px;"></div>
+        
+    </div>
+</section>
+
+<script>
+function renderSongs() {
+    const list = document.getElementById('songsList');
+    if (!list) return;
+    const songs = JSON.parse(localStorage.getItem('songList')) || [];
+    if (songs.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No songs added yet. <a href="add-song.html">Add one here</a>.</p>';
+        return;
+    }
+    list.innerHTML = songs.map((s, i) => `
+        <div style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;">
+            <h4 style="color:#1a365d;margin:0 0 8px;"><i class="fas fa-music" style="color:#e53e3e;"></i> ${s.title}</h4>
+            <p style="font-size:12px;color:#666;margin:4px 0;"><i class="fas fa-users" style="color:#1a365d;"></i> ${s.choir || 'N/A'}</p>
+            ${s.author ? `<p style="font-size:12px;color:#1a365d;margin:4px 0;"><i class="fas fa-user"></i> ${s.author}</p>` : ''}
+            ${s.lyrics ? `<p style="font-size:12px;color:#555;margin-top:8px;line-height:1.4;max-height:60px;overflow:hidden;">${s.lyrics.substring(0, 100)}...</p>` : ''}
+            <p style="font-size:10px;color:#999;margin-top:8px;">${s.date}</p>
+            <button onclick="deleteSong(${i})" style="position:absolute;top:8px;right:8px;background:#c0392b;color:white;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-times"></i></button>
+        </div>
+    `).join('');
+}
+
+function deleteSong(index) {
+    if (!confirm('Delete this song?')) return;
+    const songs = JSON.parse(localStorage.getItem('songList')) || [];
+    songs.splice(index, 1);
+    localStorage.setItem('songList', JSON.stringify(songs));
+    renderSongs();
+}
+
+</script>
+
+<!-- TREASURY -->
+<section class="treasury" id="treasury">
+    <div class="max-width">
+        <h2 class="title">Treasury</h2>
+        <p style="text-align:center;margin-bottom:20px;">Support the ministry</p>
+        
+        <!-- Payment Guidelines Button -->
+        <div style="text-align:center;margin-bottom:20px;">
+            <button onclick="showPaymentGuidelines()" style="background:#1a365d;color:white;padding:12px 25px;border:none;border-radius:5px;cursor:pointer;font-size:14px;font-weight:bold;">
+                <i class="fas fa-info-circle"></i> Payment Guidelines
+            </button>
+        </div>
+        
+        <!-- Payment Info Cards -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;margin-top:25px;">
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;">
+                <i class="fas fa-hand-holding-usd" style="font-size:30px;color:#27ae60;margin-bottom:10px;"></i>
+                <h4 style="color:#1a365d;">Tithes</h4>
+                <p style="font-size:13px;">Return to God 10% of all blessings</p>
+            </div>
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;">
+                <i class="fas fa-gift" style="font-size:30px;color:#e74c3c;margin-bottom:10px;"></i>
+                <h4 style="color:#1a365d;">Offerings</h4>
+                <p style="font-size:13px;">Give as God leads</p>
+            </div>
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;">
+                <i class="fas fa-building" style="font-size:30px;color:#1a365d;margin-bottom:10px;"></i>
+                <h4 style="color:#1a365d;">Building Fund</h4>
+                <p style="font-size:13px;">Support church expansion</p>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+function showPaymentGuidelines() {
+    alert('📋 PAYMENT GUIDELINES\n\n' +
+        'TITHE:\n' +
+        '• Return 10% of all income to God\n' +
+        '• Use M-Pesa to: Business No. XXXXXX\n' +
+        '• Account: Your Name\n\n' +
+        'OFFERINGS:\n' +
+        '• Give as God leads you\n' +
+        '• Any amount is welcome\n\n' +
+        'BUILDING FUND:\n' +
+        '• Support church expansion\n' +
+        '• Make a lasting impact\n\n' +
+        '"Bring the whole tithe into the storehouse..." - Malachi 3:10');
+}
+</script>
+
+<script>
+function showSermonRequestForm() {
+    const topic = prompt('What topic would you like a sermon on?');
+    if (topic) {
+        const requests = JSON.parse(localStorage.getItem('sermonRequests')) || [];
+        requests.push({ topic: topic, date: new Date().toLocaleDateString() });
+        localStorage.setItem('sermonRequests', JSON.stringify(requests));
+        alert('Thank you! Your request has been submitted.');
+    }
+}
+
+function renderSermons() {
+    const list = document.getElementById('sermonsList');
+    if (!list) return;
+    const sermons = JSON.parse(localStorage.getItem('sermonList')) || [];
+    if (sermons.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#666;grid-column:1/-1;">No sermons added yet. <a href="live-stream.html#add-sermon">Add one here</a>.</p>';
+        return;
+    }
+    list.innerHTML = sermons.map((s, i) => `
+        <div style="background:white;padding:18px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;">
+            <h4 style="color:#1a365d;margin:0 0 8px;">${s.title}</h4>
+            <p style="font-size:12px;color:#666;margin:4px 0;"><i class="fas fa-user" style="color:#1a365d;"></i> ${s.preacher}</p>
+            ${s.scripture ? `<p style="font-size:12px;color:#1a365d;margin:4px 0;font-style:italic;"><i class="fas fa-book-bible"></i> ${s.scripture}</p>` : ''}
+            ${s.topic ? `<p style="font-size:11px;color:#666;margin:4px 0;"><span style="background:#1a365d;color:white;padding:2px 8px;border-radius:10px;font-size:9px;">${s.topic}</span></p>` : ''}
+            ${s.summary ? `<p style="font-size:12px;color:#555;margin-top:8px;line-height:1.4;">${s.summary}</p>` : ''}
+            <p style="font-size:10px;color:#999;margin-top:8px;">${s.date}</p>
+            <button onclick="deleteSermon(${i})" style="position:absolute;top:8px;right:8px;background:#c0392b;color:white;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-times"></i></button>
+        </div>
+    `).join('');
+}
+
+function deleteSermon(index) {
+    if (!confirm('Delete this sermon?')) return;
+    const sermons = JSON.parse(localStorage.getItem('sermonList')) || [];
+    sermons.splice(index, 1);
+    localStorage.setItem('sermonList', JSON.stringify(sermons));
+    renderSermons();
+}
+</script>
+
+<!-- CONTACT (Bottom) -->
+<!-- Footer -->
+<footer style="background:linear-gradient(135deg, #1a365d, #0f2540);color:white;padding:60px 0 30px;">
+    <div class="max-width">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:40px;margin-bottom:40px;">
+            
+            <!-- About Column -->
+            <div>
+                <h3 style="margin:0 0 20px;font-size:20px;position:relative;padding-bottom:10px;">
+                    <i class="fas fa-church" style="color:#e53e3e;margin-right:10px;"></i>Omung'i SDA Church
+                    <span style="position:absolute;bottom:0;left:0;width:50px;height:3px;background:#e53e3e;"></span>
+                </h3>
+                <p style="color:rgba(255,255,255,0.8);line-height:1.8;font-size:14px;margin-bottom:20px;">
+                    A Christ-centered community dedicated to worship, evangelism, and service. We welcome everyone to join our family of faith.
+                </p>
+                <div style="display:flex;gap:10px;">
+                    <a href="https://www.facebook.com/OmungiSDAChurch" target="_blank" title="Facebook" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s;"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.youtube.com/@OmungiSDAChurch" target="_blank" title="YouTube" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s;"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/254700000000" target="_blank" title="WhatsApp" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/OmungiSDAChurch" target="_blank" title="Instagram" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h3 style="margin:0 0 20px;font-size:18px;position:relative;padding-bottom:10px;">
+                    Quick Links
+                    <span style="position:absolute;bottom:0;left:0;width:50px;height:3px;background:#e53e3e;"></span>
+                </h3>
+                <ul style="list-style:none;padding:0;margin:0;">
+                    <li style="margin-bottom:10px;"><a href="#about" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:0.3s;"><i class="fas fa-chevron-right" style="font-size:10px;margin-right:8px;color:#e53e3e;"></i>About Us</a></li>
+                    <li style="margin-bottom:10px;"><a href="#choirs" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:0.3s;"><i class="fas fa-chevron-right" style="font-size:10px;margin-right:8px;color:#e53e3e;"></i>Our Choirs</a></li>
+                    <li style="margin-bottom:10px;"><a href="#programmes" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:0.3s;"><i class="fas fa-chevron-right" style="font-size:10px;margin-right:8px;color:#e53e3e;"></i>Programmes</a></li>
+                    <li style="margin-bottom:10px;"><a href="#gallery" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:0.3s;"><i class="fas fa-chevron-right" style="font-size:10px;margin-right:8px;color:#e53e3e;"></i>Gallery</a></li>
+                    <li style="margin-bottom:10px;"><a href="#prayer" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:0.3s;"><i class="fas fa-chevron-right" style="font-size:10px;margin-right:8px;color:#e53e3e;"></i>Prayer Requests</a></li>
+                </ul>
+            </div>
+            
+            <!-- Service Times -->
+            <div>
+                <h3 style="margin:0 0 20px;font-size:18px;position:relative;padding-bottom:10px;">
+                    Service Times
+                    <span style="position:absolute;bottom:0;left:0;width:50px;height:3px;background:#e53e3e;"></span>
+                </h3>
+                <div style="margin-bottom:15px;padding:15px;background:rgba(255,255,255,0.05);border-radius:8px;">
+                    <h4 style="margin:0 0 5px;font-size:14px;color:#ffd700;"><i class="fas fa-sun"></i> Sabbath Services</h4>
+                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.8);">Sabbath School: 9:00 AM<br>Divine Service: 11:00 AM</p>
+                </div>
+                <div style="margin-bottom:15px;padding:15px;background:rgba(255,255,255,0.05);border-radius:8px;">
+                    <h4 style="margin:0 0 5px;font-size:14px;color:#ffd700;"><i class="fas fa-praying-hands"></i> Midweek Prayer</h4>
+                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.8);">Wednesday: 5:00 PM</p>
+                </div>
+                <div style="padding:15px;background:rgba(255,255,255,0.05);border-radius:8px;">
+                    <h4 style="margin:0 0 5px;font-size:14px;color:#ffd700;"><i class="fas fa-map-marker-alt"></i> Location</h4>
+                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.8);">Omung'i, Migori County, Kenya</p>
+                </div>
+            </div>
+            
+            <!-- Contact -->
+            <div>
+                <h3 style="margin:0 0 20px;font-size:18px;position:relative;padding-bottom:10px;">
+                    Contact Us
+                    <span style="position:absolute;bottom:0;left:0;width:50px;height:3px;background:#e53e3e;"></span>
+                </h3>
+                <div style="margin-bottom:15px;">
+                    <p style="margin:0 0 10px;font-size:14px;"><a href="tel:+254700000000" style="color:rgba(255,255,255,0.8);text-decoration:none;"><i class="fas fa-phone" style="color:#e53e3e;margin-right:10px;width:20px;"></i>+254 700 000 000</a></p>
+                    <p style="margin:0 0 10px;font-size:14px;"><a href="mailto:info@omungisda.org" style="color:rgba(255,255,255,0.8);text-decoration:none;"><i class="fas fa-envelope" style="color:#e53e3e;margin-right:10px;width:20px;"></i>info@omungisda.org</a></p>
+                    <p style="margin:0;font-size:14px;"><i class="fas fa-clock" style="color:#e53e3e;margin-right:10px;width:20px;"></i>Office Hours: Mon-Fri 8AM-5PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+            <p style="margin:0;font-size:14px;color:rgba(255,255,255,0.6);">
+                &copy; 2026 Omung'i SDA Church. All rights reserved.
+            </p>
+            <p style="margin:0;font-size:14px;color:rgba(255,255,255,0.6);font-style:italic;">
+                <i class="fas fa-heart" style="color:#e53e3e;"></i> "God is love" - 1 John 4:8
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// Load data from admin panel
+function loadAdminData() {
+    try {
+        const announcementBox = document.getElementById('announcement-box');
+        if (announcementBox) {
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            const publicAnnouncements = announcements.filter(a => a.isPublic !== false);
+            
+            if (publicAnnouncements.length > 0) {
+                const colors = {
+                    report: '#1a365d',
+                    announcement: '#e53e3e',
+                    financial: '#38a169',
+                    event: '#d69e2e',
+                    other: '#6b7280'
+                };
+                const icons = {
+                    report: '<i class="fas fa-chart-bar"></i>',
+                    announcement: '<i class="fas fa-bullhorn"></i>',
+                    financial: '<i class="fas fa-coins"></i>',
+                    event: '<i class="fas fa-calendar"></i>',
+                    other: '<i class="fas fa-info-circle"></i>'
+                };
+                announcementBox.innerHTML = publicAnnouncements.map(a => {
+                    const color = colors[a.category] || colors.other;
+                    const icon = icons[a.category] || icons.other;
+                    const date = a.date || new Date().toLocaleDateString();
+                    return '<div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:15px;border-left:4px solid ' + color + ';">' +
+                        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;">' +
+                        '<h4 style="margin:0;color:' + color + ';font-size:18px;">' + icon + ' ' + a.title + '</h4>' +
+                        '<span style="background:' + color + ';color:white;padding:3px 10px;border-radius:15px;font-size:11px;font-weight:bold;">' + (a.category || 'announcement').toUpperCase() + '</span>' +
+                        '</div>' +
+                        '<p style="margin:0 0 10px;color:#333;line-height:1.6;">' + a.content + '</p>' +
+                        '<small style="color:#999;font-size:11px;"><i class="fas fa-calendar"></i> ' + date + '</small>' +
+                        '</div>';
+                }).join('');
+            } else {
+                announcementBox.innerHTML = '<p style="text-align:center;color:#666;font-size:15px;padding:20px;">No announcements at this time. Check back soon!</p>';
+            }
+        }
+    } catch(e) {}
+    
+    try { renderPastors(); } catch(e) {}
+    try { renderUpcomingEvents(); } catch(e) {}
+    try { renderCalendar(); } catch(e) {}
+    
+    try {
+        const savedAdmin = localStorage.getItem('adminLoggedIn');
+        if (savedAdmin === 'true') {
+            const btn = document.getElementById('adminEventBtn');
+            if (btn) btn.style.display = 'block';
+        }
+    } catch(e) {}
+}
+
+function renderPastors() {
+    const pastors = JSON.parse(localStorage.getItem('pastors')) || [];
+    const pastorsBox = document.getElementById('pastors-box');
+    if (!pastorsBox) return;
+    if (pastors.length > 0) {
+        pastorsBox.innerHTML = pastors.map(p => `
+            <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center;">
+                <div style="width:80px;height:80px;border-radius:50%;background:#1a365d;color:white;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:30px;"><i class="fas fa-user"></i></div>
+                <h4 style="color:#1a365d;margin:0 0 5px;">${p.name}</h4>
+                ${p.title ? '<p style="color:#666;font-size:13px;margin:0 0 8px;">' + p.title + '</p>' : ''}
+                ${p.phone ? '<p style="font-size:12px;color:#666;margin:4px 0;"><i class="fas fa-phone" style="color:#1a365d;"></i> ' + p.phone + '</p>' : ''}
+                ${p.email ? '<p style="font-size:12px;color:#666;margin:4px 0;"><i class="fas fa-envelope" style="color:#1a365d;"></i> ' + p.email + '</p>' : ''}
+                ${p.bio ? '<p style="font-size:12px;color:#555;margin-top:8px;line-height:1.4;">' + p.bio + '</p>' : ''}
+            </div>
+        `).join('');
+    } else {
+        pastorsBox.innerHTML = '<p style="text-align:center;color:#666;font-size:15px;grid-column:1/-1;">Pastors will be listed here soon.</p>';
+    }
+}
+
+// Cross-tab sync: storage event fires in all tabs except the one making changes
+window.addEventListener('storage', function(e) {
+    if (e.key === 'announcements') {
+        loadAdminData();
+    }
+    if (e.key === 'pastors') {
+        renderPastors();
+    }
+    if (e.key === 'devotionals') {
+        renderDevotionals();
+        renderTodaysDevotional();
+    }
+    if (e.key === 'elders') {
+        renderElders();
+        loadElderOnDuty();
+    }
+    if (e.key === 'deacons') {
+        renderDeacons();
+    }
+    if (e.key === 'elderOnDuty') {
+        loadElderOnDuty();
+    }
+    if (e.key === 'deaconOnDuty') {
+        loadDeaconOnDuty();
+    }
+    if (e.key === 'groups') {
+        renderAdminGroups();
+    }
+    if (e.key === 'programmes') {
+        renderProgrammes();
+    }
+    if (e.key === 'events' || e.key === 'churchEvents') {
+        renderUpcomingEvents();
+        renderCalendar();
+    }
+    if (e.key === 'userGalleryPhotos') {
+        loadUserPhotos();
+    }
+    if (e.key === 'songList') {
+        renderSongs();
+    }
+    if (e.key === 'sermonList') {
+        renderSermons();
+    }
+    if (e.key === 'prayerRequests') {
+        renderPrayers();
+    }
+    if (e.key === 'adminLoggedIn') {
+        const savedAdmin = e.newValue;
+        const btn = document.getElementById('adminEventBtn');
+        if (btn) btn.style.display = savedAdmin === 'true' ? 'block' : 'none';
+    }
+});
+
+// Restore inline function versions that script.js may have overwritten (uses correct localStorage keys)
+(function() {
+    var inlineRenderUpcomingEvents = function() {
+        var events = (JSON.parse(localStorage.getItem('events')) || []).concat(JSON.parse(localStorage.getItem('churchEvents')) || []);
+        var today = new Date().toISOString().split('T')[0];
+        var upcoming = events.filter(function(e) { return e.date >= today; }).sort(function(a, b) { return a.date.localeCompare(b.date); }).slice(0, 10);
+        var container = document.getElementById('calendarEventsList');
+        if (!container) return;
+        if (upcoming.length === 0) {
+            container.innerHTML = '<p style="color:#666;font-size:13px;">No upcoming events. Add one below!</p>';
+        } else {
+            container.innerHTML = upcoming.map(function(event) {
+                var colors = { worship: '#1a365d', conference: '#e53e3e', community: '#38a169', youth: '#d69e2e', children: '#27ae60', fellowship: '#f39c12', outreach: '#9b59b6', prayer: '#3498db', other: '#7f8c8d' };
+                var color = colors[event.category] || '#1a365d';
+                var date = new Date(event.date);
+                var day = date.getDate();
+                var month = date.toLocaleDateString('en-US', {month: 'short'});
+                return '<div style="display:flex;gap:10px;padding:10px;border-bottom:1px solid #eee;align-items:center;">' +
+                    '<div style="background:' + color + ';color:white;padding:8px;border-radius:5px;text-align:center;min-width:50px;">' +
+                    '<div style="font-size:18px;font-weight:bold;">' + day + '</div>' +
+                    '<div style="font-size:10px;">' + month + '</div></div>' +
+                    '<div style="flex:1;"><div style="font-weight:bold;font-size:13px;">' + event.title + '</div>' +
+                    '<div style="font-size:11px;color:#666;">⏰ ' + (event.time || 'TBD') + '</div></div></div>';
+            }).join('');
+        }
+    };
+    var inlineRenderCalendar = function() {
+        var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        var cm = typeof currentMonth !== 'undefined' ? currentMonth : (typeof currentCalendarDate !== 'undefined' ? currentCalendarDate.getMonth() : new Date().getMonth());
+        var cy = typeof currentYear !== 'undefined' ? currentYear : (typeof currentCalendarDate !== 'undefined' ? currentCalendarDate.getFullYear() : new Date().getFullYear());
+        var monthEl = document.getElementById('currentMonth');
+        if (monthEl) monthEl.textContent = monthNames[cm] + ' ' + cy;
+        var firstDay = new Date(cy, cm, 1).getDay();
+        var daysInMonth = new Date(cy, cm + 1, 0).getDate();
+        var today = new Date();
+        var html = '';
+        for (var i = 0; i < firstDay; i++) {
+            html += '<div style="padding:10px;min-height:60px;background:#f0f0f0;border-radius:5px;"></div>';
+        }
+        for (var day = 1; day <= daysInMonth; day++) {
+            var dateStr = cy + '-' + String(cm + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+            var allEvts = (JSON.parse(localStorage.getItem('events')) || []).concat(JSON.parse(localStorage.getItem('churchEvents')) || []);
+            var dayEvents = allEvts.filter(function(e) { return e.date === dateStr; });
+            var isToday = today.getDate() === day && today.getMonth() === cm && today.getFullYear() === cy;
+            html += '<div style="padding:5px;min-height:60px;background:' + (isToday ? '#e8f4fd' : '#fff') + ';border:1px solid #ddd;border-radius:5px;' + (isToday ? 'border:2px solid #1a365d;' : '') + '">';
+            html += '<div style="font-weight:bold;color:#1a365d;">' + day + '</div>';
+            dayEvents.forEach(function(ev) {
+                var colors = { worship: '#1a365d', conference: '#e53e3e', community: '#38a169', youth: '#d69e2e', children: '#27ae60', fellowship: '#f39c12', outreach: '#9b59b6', prayer: '#3498db', other: '#7f8c8d' };
+                var c = colors[ev.category] || '#1a365d';
+                html += '<div style="background:' + c + ';color:white;padding:2px 5px;border-radius:3px;font-size:10px;margin-top:2px;cursor:pointer;" onclick="alert(\'' + ev.title.replace(/'/g, "\\'") + '\\n' + (ev.time || 'TBD') + '\\n' + (ev.description || '') + '\')">' + ev.title.substring(0, 12) + '</div>';
+            });
+            html += '</div>';
+        }
+        var daysEl = document.getElementById('calendarDays');
+        if (daysEl) daysEl.innerHTML = html;
+        if (typeof inlineRenderUpcomingEvents === 'function') inlineRenderUpcomingEvents();
+    };
+    var inlineRenderPrayers = function() {
+        var prayers = JSON.parse(localStorage.getItem('prayerRequests')) || [];
+        var container = document.getElementById('urgentPrayers');
+        if (!container) return;
+        var typeLabels = { healing: 'Healing', family: 'Family', provision: 'Provision', salvation: 'Salvation', protection: 'Protection', peace: 'Peace', guidance: 'Guidance', ministry: 'Ministry', community: 'Community', other: 'Other' };
+        if (prayers.length === 0) {
+            container.innerHTML = '<p style="font-size:13px;color:#666;">No urgent prayer requests at this time.</p>';
+        } else {
+            container.innerHTML = prayers.slice(0, 5).map(function(p) {
+                return '<div style="background:' + (p.urgent ? '#fdf2f2' : '#f8f9fa') + ';padding:10px;border-radius:5px;margin-bottom:8px;border-left:3px solid ' + (p.urgent ? '#c0392b' : '#1a365d') + ';">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;">' + p.name + '</strong>' +
+                    '<span style="font-size:10px;color:#666;">' + (typeLabels[p.type] || p.type) + '</span></div>' +
+                    '<p style="font-size:12px;margin:5px 0;">' + (p.request || '').substring(0, 80) + ((p.request || '').length > 80 ? '...' : '') + '</p>' +
+                    '<small style="color:#999;">' + (p.date || '') + '</small></div>';
+            }).join('');
+            container.innerHTML += '<button onclick="localStorage.removeItem(\'prayerRequests\');window.renderPrayers();" style="font-size:11px;color:#999;background:none;border:none;cursor:pointer;margin-top:5px;">Clear all</button>';
+        }
+    };
+    var inlineRenderTodaysDevotional = function() {
+        var adminDevs = JSON.parse(localStorage.getItem('devotionals')) || [];
+        var defaultDevs = [
+            { title: "Walking in Light", verse: "1 John 1:5", message: "God is light and in Him is no darkness at all." },
+            { title: "Faithful Promises", verse: "Hebrews 10:23", message: "He who promised is faithful." },
+            { title: "God's Love", verse: "1 John 4:8", message: "God is love." },
+            { title: "Be Strong", verse: "Joshua 1:9", message: "Be strong and courageous." },
+            { title: "Peace I Leave", verse: "John 14:27", message: "Peace I leave with you." },
+            { title: "I Can Do All Things", verse: "Philippians 4:13", message: "I can do all things through Christ." },
+            { title: "Ask and Receive", verse: "Matthew 7:7", message: "Ask and it will be given." },
+            { title: "Casting Care", verse: "1 Peter 5:7", message: "Cast all your anxiety on Him." },
+            { title: "Everlasting Mercy", verse: "Psalm 103:17-18", message: "The LORD's mercy is to those who fear Him." },
+            { title: "Guide Me", verse: "Psalm 32:8", message: "I will guide you with My eye." },
+            { title: "Greatest Commandment", verse: "Matthew 22:37-38", message: "Love the Lord your God." },
+            { title: "The Lord's Prayer", verse: "Matthew 6:9-13", message: "Our Father in heaven." }
+        ];
+        var merged = adminDevs.map(function(d) { return { title: d.title || '', verse: d.verse || '', message: d.text || d.prayer || '', _isAdmin: true }; });
+        var all = merged.concat(defaultDevs);
+        var today = new Date();
+        var index = today.getDate() % all.length;
+        var devotional = all[index];
+        var titleEl = document.getElementById('todayTitle');
+        var verseEl = document.getElementById('todayVerse');
+        var msgEl = document.getElementById('todayMessage');
+        if (titleEl) titleEl.textContent = devotional.title || '';
+        if (verseEl) verseEl.textContent = (devotional.message || '') + ' - ' + (devotional.verse || '');
+        if (msgEl) msgEl.textContent = devotional.message || '';
+    };
+    window.renderUpcomingEvents = inlineRenderUpcomingEvents;
+    window.renderCalendar = inlineRenderCalendar;
+    window.renderPrayers = inlineRenderPrayers;
+    window.renderTodaysDevotional = inlineRenderTodaysDevotional;
+})();
+
+// IMMEDIATE RENDER on page load (scripts are at bottom of body, DOM is ready)
+try { loadAdminData(); } catch(e) {}
+try { renderPastors(); } catch(e) {}
+try { renderElders(); } catch(e) {}
+try { loadElderOnDuty(); } catch(e) {}
+try { renderDeacons(); } catch(e) {}
+try { loadDeaconOnDuty(); } catch(e) {}
+try { renderAdminGroups(); } catch(e) {}
+try { renderProgrammes(); } catch(e) {}
+try { renderUpcomingEvents(); } catch(e) {}
+try { renderCalendar(); } catch(e) {}
+try { renderDevotionals(); } catch(e) {}
+try { renderTodaysDevotional(); } catch(e) {}
+try { renderSongs(); } catch(e) {}
+try { renderSermons(); } catch(e) {}
+try { renderPrayers(); } catch(e) {}
+try { loadUserPhotos(); } catch(e) {}
+
+// Manual refresh button
+(function() {
+    var btn = document.createElement('div');
+    btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+    btn.style.cssText = 'position:fixed;bottom:90px;right:30px;background:#1a365d;color:white;padding:8px 15px;border-radius:20px;font-size:12px;cursor:pointer;z-index:998;box-shadow:0 2px 10px rgba(0,0,0,0.2);display:flex;align-items:center;gap:5px;';
+    btn.onclick = function() {
+        try { loadAdminData(); } catch(e) {}
+        try { renderPastors(); } catch(e) {}
+        try { renderElders(); } catch(e) {}
+        try { loadElderOnDuty(); } catch(e) {}
+        try { renderDeacons(); } catch(e) {}
+        try { loadDeaconOnDuty(); } catch(e) {}
+        try { renderAdminGroups(); } catch(e) {}
+        try { renderProgrammes(); } catch(e) {}
+        try { renderUpcomingEvents(); } catch(e) {}
+        try { renderCalendar(); } catch(e) {}
+        try { renderDevotionals(); } catch(e) {}
+        try { renderTodaysDevotional(); } catch(e) {}
+        try { renderSongs(); } catch(e) {}
+        try { renderSermons(); } catch(e) {}
+        try { renderPrayers(); } catch(e) {}
+        try { loadUserPhotos(); } catch(e) {}
+        this.innerHTML = '<i class="fas fa-check"></i> Refreshed';
+        var self = this;
+        setTimeout(function() { self.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh'; }, 2000);
+    };
+    document.body.appendChild(btn);
+})();
+
+// DOMContentLoaded fallback - re-render in case DOM wasn't fully ready during sync execution
+document.addEventListener('DOMContentLoaded', function() {
+    try { loadAdminData(); } catch(e) {}
+    try { renderPastors(); } catch(e) {}
+    try { renderElders(); } catch(e) {}
+    try { loadElderOnDuty(); } catch(e) {}
+    try { renderDeacons(); } catch(e) {}
+    try { loadDeaconOnDuty(); } catch(e) {}
+    try { renderAdminGroups(); } catch(e) {}
+    try { renderProgrammes(); } catch(e) {}
+    try { renderUpcomingEvents(); } catch(e) {}
+    try { renderCalendar(); } catch(e) {}
+    try { renderDevotionals(); } catch(e) {}
+    try { renderTodaysDevotional(); } catch(e) {}
+    try { renderSongs(); } catch(e) {}
+    try { renderSermons(); } catch(e) {}
+    try { renderPrayers(); } catch(e) {}
+    try { loadUserPhotos(); } catch(e) {}
+});
+
+// Polling fallback - re-renders on every _updated change
+let lastUpdate = localStorage.getItem('_updated') || '0';
+setInterval(function() {
+    const currentUpdate = localStorage.getItem('_updated') || '0';
+    if (currentUpdate !== lastUpdate) {
+        lastUpdate = currentUpdate;
+        try { loadAdminData(); } catch(e) {}
+        try { renderPastors(); } catch(e) {}
+        try { renderElders(); } catch(e) {}
+        try { loadElderOnDuty(); } catch(e) {}
+        try { renderDeacons(); } catch(e) {}
+        try { loadDeaconOnDuty(); } catch(e) {}
+        try { renderAdminGroups(); } catch(e) {}
+        try { renderProgrammes(); } catch(e) {}
+        try { renderUpcomingEvents(); } catch(e) {}
+        try { renderCalendar(); } catch(e) {}
+        try { renderDevotionals(); } catch(e) {}
+        try { renderTodaysDevotional(); } catch(e) {}
+        try { renderSongs(); } catch(e) {}
+        try { renderSermons(); } catch(e) {}
+        try { renderPrayers(); } catch(e) {}
+        try { loadUserPhotos(); } catch(e) {}
+    }
+}, 1000);
+</script>
+</body>
+</html>
+
+<style>
+/* Mobile Menu Improvements */
+@media(max-width: 768px) {
+    nav ul.menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: linear-gradient(180deg, #1a365d 0%, #0f2540 100%);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 80px 30px 30px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    nav ul.menu.active {
+        right: 0;
+    }
+    
+    nav ul.menu li {
+        margin: 15px 0;
+        width: 100%;
+    }
+    
+    nav ul.menu li a {
+        font-size: 16px;
+        padding: 10px 0;
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    nav .dropdown-menu {
+        position: static;
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        margin-top: 10px;
+        padding: 10px 0;
+        display: none;
+    }
+    
+    nav .dropdown.active .dropdown-menu {
+        display: block;
+    }
+    
+    .menu-btn {
+        display: flex !important;
+        z-index: 1001;
+    }
+    
+    /* Mobile overlay */
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+    }
+    
+    .menu-overlay.active {
+        display: block;
+    }
+}
+</style>
+
+<!-- Mobile Menu Overlay -->
+<div class="menu-overlay" onclick="document.querySelector('nav ul.menu').classList.remove('active'); this.classList.remove('active'); document.querySelector('.menu-btn i').classList.remove('fa-times'); document.querySelector('.menu-btn i').classList.add('fa-bars');"></div>
+
+<script>
+// Mobile menu toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.querySelector('nav ul.menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    if (menuBtn) {
+        menuBtn.addEventListener('click', function() {
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (menu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    }
+    
+    // Dropdown toggle on mobile
+    const dropdowns = document.querySelectorAll('nav .dropdown');
+    dropdowns.forEach(function(dropdown) {
+        const link = dropdown.querySelector('a');
+        link.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+            }
+        });
+    });
+});
+</script>

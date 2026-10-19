@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Reading Plan - Omung'i SDA Church</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛪</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <style>
+        .reading-plan-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .reading-plan-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .reading-plan-header h1 {
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+        .reading-plan-header p {
+            color: #666;
+        }
+        .plan-progress {
+            background: #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .progress-bar-container {
+            background: #ddd;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1a365d, #2d4a7c);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .progress-text {
+            text-align: center;
+            color: #333;
+            font-size: 14px;
+        }
+        .today-reading {
+            background: linear-gradient(135deg, #1a365d, #2d4a7c);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .today-reading h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .reading-items {
+            display: grid;
+            gap: 15px;
+        }
+        .reading-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .reading-item:hover {
+            border-color: #1a365d;
+            transform: translateY(-2px);
+        }
+        .reading-item.completed {
+            background: #e8f5e9;
+            border-color: #38a169;
+        }
+        .reading-item.completed .chapter-name {
+            text-decoration: line-through;
+        }
+        .chapter-name {
+            font-weight: 600;
+            color: #1a365d;
+        }
+        .chapter-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        .check-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #1a365d;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: 0.3s;
+        }
+        .reading-item.completed .check-btn {
+            background: #38a169;
+            border-color: #38a169;
+            color: white;
+        }
+        .week-view {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .day-card {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .day-card:hover {
+            background: #e0e0e0;
+        }
+        .day-card.today {
+            background: #1a365d;
+            color: white;
+        }
+        .day-card.completed {
+            background: #38a169;
+            color: white;
+        }
+        .day-card .day-num {
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .day-card .day-status {
+            font-size: 11px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: #1a365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: #2d4a7c;
+        }
+        @media (max-width: 768px) {
+            .reading-plan-container {
+                margin: 80px 15px 30px;
+                padding: 20px;
+            }
+            .week-view {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            .day-card {
+                padding: 8px 5px;
+            }
+            .reading-item {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="max-width">
+            <div class="logo"><a href="index.html">Omung'i <span>SDA Church</span></a></div>
+            <ul class="menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#devotionals">Devotionals</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="reading-plan-container">
+        <a href="index.html#devotionals" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Devotionals
+        </a>
+        
+        <div class="reading-plan-header">
+            <h1><i class="fas fa-book-bible"></i> Bible Reading Plan</h1>
+            <p>Read through the entire Bible in one year</p>
+        </div>
+        
+        <div class="week-view" id="weekView"></div>
+        
+        <div class="plan-progress">
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">Loading progress...</p>
+        </div>
+        
+        <div class="today-reading">
+            <h2><i class="fas fa-sun"></i> Today's Reading</h2>
+            <div class="reading-items" id="todayReadings"></div>
+        </div>
+        
+        <h3 style="color: #1a365d; margin-bottom: 15px;">This Week's Plan</h3>
+        <div class="reading-items" id="weekReadings"></div>
+    </div>
+
+    <script>
+        // Bible Reading Plan - Chronological reading plan
+        const biblePlan = [
+            { day: 1, books: ["Genesis 1-3", "Psalm 1"], desc: "Creation & The Blessed Man" },
+            { day: 2, books: ["Genesis 4-7", "Psalm 2"], desc: "Cain & Abel, Noah" },
+            { day: 3, books: ["Genesis 8-11", "Psalm 3"], desc: "Flood, Tower of Babel" },
+            { day: 4, books: ["Genesis 12-15", "Psalm 4"], desc: "Abraham's Call" },
+            { day: 5, books: ["Genesis 16-19", "Psalm 5"], desc: "Abraham, Lot" },
+            { day: 6, books: ["Genesis 20-22", "Psalm 6"], desc: "Isaac, Abraham's Test" },
+            { day: 7, books: ["Genesis 23-25", "Psalm 7"], desc: "Sarah, Jacob/Esau" },
+            { day: 8, books: ["Genesis 26-28", "Psalm 8"], desc: "Isaac, Jacob's Dream" },
+            { day: 9, books: ["Genesis 29-31", "Psalm 9"], desc: "Jacob's Marriages" },
+            { day: 10, books: ["Genesis 32-34", "Psalm 10"], desc: "Jacob's Return" },
+            { day: 11, books: ["Genesis 35-37", "Psalm 11"], desc: "Joseph's Dreams" },
+            { day: 12, books: ["Genesis 38-40", "Psalm 12"], desc: "Joseph in Prison" },
+            { day: 13, books: ["Genesis 41-43", "Psalm 13"], desc: "Joseph's Rise" },
+            { day: 14, books: ["Genesis 44-47", "Psalm 14"], desc: "Joseph's Family" },
+            { day: 15, books: ["Genesis 48-50", "Psalm 15"], desc: "Jacob's Blessing" },
+            { day: 16, books: ["Exodus 1-3", "Psalm 16"], desc: "Moses' Birth" },
+            { day: 17, books: ["Exodus 4-6", "Psalm 17"], desc: "Moses' Mission" },
+            { day: 18, books: ["Exodus 7-9", "Psalm 18"], desc: "Plagues Begin" },
+            { day: 19, books: ["Exodus 10-12", "Psalm 19"], desc: "Passover" },
+            { day: 20, books: ["Exodus 13-15", "Psalm 20"], desc: "Red Sea Crossing" },
+            { day: 21, books: ["Exodus 16-18", "Psalm 21"], desc: "Manna, Jethro" },
+            { day: 22, books: ["Exodus 19-21", "Psalm 22"], desc: "Ten Commandments" },
+            { day: 23, books: ["Exodus 22-24", "Psalm 23"], desc: "Laws, Altar" },
+            { day: 24, books: ["Exodus 25-27", "Psalm 24"], desc: "Tabernacle" },
+            { day: 25, books: ["Exodus 28-29", "Psalm 25"], desc: "Priesthood" },
+            { day: 26, books: ["Exodus 30-32", "Psalm 26"], desc: "Golden Calf" },
+            { day: 27, books: ["Exodus 33-35", "Psalm 27"], desc: "Mercy Seat" },
+            { day: 28, books: ["Exodus 36-38", "Psalm 28"], desc: "Building Tabernacle" },
+            { day: 29, books: ["Exodus 39-40", "Psalm 29"], desc: "Completion" },
+            { day: 30, books: ["Leviticus 1-3", "Psalm 30"], desc: "Sacrifices" }
+        ];
+        
+        let completedDays = JSON.parse(localStorage.getItem('completedReadingDays')) || [];
+        
+        function initReadingPlan() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            const currentDay = dayOfYear % 30 || 1;
+            
+            renderWeekView(currentDay);
+            renderTodayReadings(currentDay);
+            renderWeekReadings(currentDay);
+            updateProgress();
+        }
+        
+        function renderWeekView(currentDay) {
+            const container = document.getElementById('weekView');
+            const startOfWeek = currentDay - ((currentDay - 1) % 7);
+            
+            let html = '';
+            for (let i = 0; i < 7; i++) {
+                const dayNum = startOfWeek + i;
+                const isToday = dayNum === currentDay;
+                const isCompleted = completedDays.includes(dayNum);
+                const status = isCompleted ? '✓' : (isToday ? 'Today' : '');
+                
+                html += `<div class="day-card ${isToday ? 'today' : ''} ${isCompleted ? 'completed' : ''}" onclick="showDayReadings(${dayNum})">
+                    <div class="day-num">${dayNum}</div>
+                    <div class="day-status">${status}</div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+        
+        function renderTodayReadings(currentDay) {
+            const container = document.getElementById('todayReadings');
+            const dayPlan = biblePlan.find(d => d.day === currentDay) || biblePlan[0];
+            
+            container.innerHTML = dayPlan.books.map(book => `
+                <div class="reading-item ${completedDays.includes(currentDay) ? 'completed' : ''}" onclick="toggleDayComplete(${currentDay})">
+                    <div>
+                        <div class="chapter-name">${book}</div>
+                        <div class="chapter-desc">${dayPlan.desc}</div>
+                    </div>
+                    <div class="check-btn">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderWeekReadings(currentDay) {
+            const container = document.getElementById('weekReadings');
+            const startOfWeek = currentDay - ((currentDay - 1) % 7);
+            
+            let html = '';
+            for (let i = 0; i < 7; i++) {
+                const dayNum = startOfWeek + i;
+                const dayPlan = biblePlan.find(d => d.day === dayNum);
+                if (dayPlan) {
+                    html += `<div class="reading-item ${completedDays.includes(dayNum) ? 'completed' : ''}" onclick="toggleDayComplete(${dayNum})">
+                        <div>
+                            <div class="chapter-name">Day ${dayNum}: ${dayPlan.books.join(', ')}</div>
+                            <div class="chapter-desc">${dayPlan.desc}</div>
+                        </div>
+                        <div class="check-btn">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>`;
+                }
+            }
+            container.innerHTML = html;
+        }
+        
+        function toggleDayComplete(dayNum) {
+            if (completedDays.includes(dayNum)) {
+                completedDays = completedDays.filter(d => d !== dayNum);
+            } else {
+                completedDays.push(dayNum);
+            }
+            localStorage.setItem('completedReadingDays', JSON.stringify(completedDays));
+            initReadingPlan();
+        }
+        
+        function showDayReadings(dayNum) {
+            const dayPlan = biblePlan.find(d => d.day === dayNum);
+            alert(`Day ${dayNum}: ${dayPlan.books.join(', ')}\n${dayPlan.desc}`);
+        }
+        
+        function updateProgress() {
+            const total = 30;
+            const completed = completedDays.length;
+            const percent = (completed / total) * 100;
+            
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `You have completed ${completed} out of ${total} days (${Math.round(percent)}%)`;
+        }
+        
+        // Menu toggle
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            document.querySelector('.menu').classList.toggle('active');
+        });
+        
+        initReadingPlan();
+    </script>
+</body>
+</html>

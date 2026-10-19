@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="scroll-up-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-angle-up"></i></div>
+
+<nav>
+    <div class="max-width">
+        <div class="logo"><a href="index.html">Omung'i <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="church-board.html"><i class="fas fa-cog"></i> Admin</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<section class="about" id="about">
+    <div class="max-width">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="title">About Our Church</h2>
+                <p>Omung'i SDA Church is a Christ-centered community dedicated to worship, evangelism, and service.</p>
+                <p>Here we are spiritually nourished by different speakers who enlight us to the latter rains as we prepare for the second coming of Christ.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/bible%20discussion.jpg" alt="Omung'i SDA Church">
+            </div>
+        </div>
+        
+        <div class="about-nav">
+            <button class="about-nav-btn" onclick="showAbout('mission-vision')"><i class="fas fa-bullseye"></i> Mission & Vision</button>
+            <button class="about-nav-btn" onclick="showAbout('beliefs')"><i class="fas fa-book"></i> Beliefs</button>
+            <button class="about-nav-btn" onclick="showAbout('church-history')"><i class="fas fa-history"></i> Church History</button>
+            <button class="about-nav-btn" onclick="showAbout('spiritual-focus')"><i class="fas fa-pray"></i> Spiritual Focus</button>
+        </div>
+        
+        <div id="mission-vision-section" class="about-details">
+            <div class="detail-card">
+                <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                <p>To proclaim the everlasting gospel of Jesus Christ to all peoples, making disciples through worship, fellowship, and service while preparing the world for Christ's soon return.</p>
+            </div>
+            <div class="detail-card">
+                <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                <p>To be a beacon of hope in our community, nurturing spiritual growth, fostering unity in Christ, and extending God's love to every corner of our neighborhood and beyond.</p>
+            </div>
+        </div>
+        
+        <div id="beliefs-section" class="about-section" style="display:none;">
+            <h3 class="section-subtitle"><i class="fas fa-book"></i> Our 28 Fundamental Beliefs</h3>
+            <p class="section-desc">As Seventh-day Adventists, we hold to these 28 fundamental beliefs:</p>
+            <div class="beliefs-grid">
+                <div class="belief-item"><i class="fas fa-bible"></i><h4>1. The Holy Scriptures</h4><p>The Bible is the inspired Word of God, our rule for faith and practice.</p></div>
+                <div class="belief-item"><i class="fas fa-bible"></i><h4>2. The Trinity</h4><p>God the Father, Son, and Holy Spirit - three persons in one Godhead.</p></div>
+                <div class="belief-item"><i class="fas fa-praying-hands"></i><h4>3. God the Father</h4><p>The eternal Creator, Ruler of the universe.</p></div>
+                <div class="belief-item"><i class="fas fa-cross"></i><h4>4. God the Son</h4><p>Jesus Christ is the Son of God, our Lord and Savior.</p></div>
+                <div class="belief-item"><i class="fas fa-wind"></i><h4>5. God the Holy Spirit</h4><p>The divine Helper, Comforter, and Guide.</p></div>
+                <div class="belief-item"><i class="fas fa-globe"></i><h4>6. Creation</h4><p>God created the world in six literal days.</p></div>
+                <div class="belief-item"><i class="fas fa-user"></i><h4>7. The Nature of Man</h4><p>Man is created in God's image but fell into sin.</p></div>
+                <div class="belief-item"><i class="fas fa-balance-scale"></i><h4>8. The Great Controversy</h4><p>The cosmic battle between Christ and Satan.</p></div>
+                <div class="belief-item"><i class="fas fa-cross"></i><h4>9. Life, Death, Resurrection</h4><p>Christ died for our sins, rose again, and intercedes for us.</p></div>
+                <div class="belief-item"><i class="fas fa-hand-holding-heart"></i><h4>10. Salvation by Faith</h4><p>Salvation is by grace through faith in Christ.</p></div>
+                <div class="belief-item"><i class="fas fa-church"></i><h4>11. The Church</h4><p>The church is the body of Christ, called to proclaim the gospel.</p></div>
+                <div class="belief-item"><i class="fas fa-star"></i><h4>12. The Remnant</h4><p>The remnant keeps God's commandments and bears the testimony of Jesus.</p></div>
+                <div class="belief-item"><i class="fas fa-gifts"></i><h4>13. Spiritual Gifts</h4><p>God gives spiritual gifts for building up the church.</p></div>
+                <div class="belief-item"><i class="fas fa-water"></i><h4>14. Baptism</h4><p>Baptism by immersion signifies identification with Christ.</p></div>
+                <div class="belief-item"><i class="fas fa-utensils"></i><h4>15. The Lord's Supper</h4><p>The communion service commemorates Christ's sacrifice.</p></div>
+                <div class="belief-item"><i class="fas fa-hands-wash"></i><h4>16. Foot Washing</h4><p>Foot washing expresses humility and fellowship.</p></div>
+                <div class="belief-item"><i class="fas fa-calendar-day"></i><h4>17. The Sabbath</h4><p>Saturday is the seventh-day Sabbath, a sign of sanctification.</p></div>
+                <div class="belief-item"><i class="fas fa-hand-holding-usd"></i><h4>18. Tithes and Offerings</h4><p>We return tithe and give offerings to support God's work.</p></div>
+                <div class="belief-item"><i class="fas fa-users"></i><h4>19. Relations in Church</h4><p>Members are to live in harmony, bearing one another's burdens.</p></div>
+                <div class="belief-item"><i class="fas fa-ring"></i><h4>20. Marriage and Family</h4><p>Marriage is a sacred institution between one man and one woman.</p></div>
+                <div class="belief-item"><i class="fas fa-bed"></i><h4>21. Death and Resurrection</h4><p>The dead sleep until the resurrection.</p></div>
+                <div class="belief-item"><i class="fas fa-cloud"></i><h4>22. The Second Coming</h4><p>Christ will return visibly to redeem His people.</p></div>
+                <div class="belief-item"><i class="fas fa-search"></i><h4>23. Investigative Judgment</h4><p>Before Christ returns, a judgment investigates professing Christians.</p></div>
+                <div class="belief-item"><i class="fas fa-crown"></i><h4>24. The Millennium</h4><p>One thousand years after the Second Coming, the wicked are judged.</p></div>
+                <div class="belief-item"><i class="fas fa-fire"></i><h4>25. The End of Sin</h4><p>Sin and sinners will be destroyed forever.</p></div>
+                <div class="belief-item"><i class="fas fa-globe-africa"></i><h4>26. The New Earth</h4><p>God will create a new heaven and earth where the righteous dwell.</p></div>
+                <div class="belief-item"><i class="fas fa-exclamation-triangle"></i><h4>27. The Unpardonable Sin</h4><p>Willful rejection of the Holy Spirit's witness to Christ.</p></div>
+                <div class="belief-item"><i class="fas fa-graduation-cap"></i><h4>28. Education</h4><p>True education develops the whole person for service to God.</p></div>
+            </div>
+        </div>
+        
+        <div id="church-history-section" class="about-section" style="display:none;">
+            <h3 class="section-subtitle"><i class="fas fa-history"></i> Our Church History</h3>
+            <div class="history-content">
+                <p><strong>Foundation and Early Years</strong></p>
+                <p>Omung'i SDA Church was established with a divine vision to bring the message of salvation to the Migori region and surrounding communities in Kenya. Founded on the unbending principles of the Seventh-day Adventist Church, our church has grown from a small fellowship of faithful believers into a vibrant community of believers who gather around the timeless truths of Scripture.</p>
+                
+                <p><strong>Growth and Development</strong></p>
+                <p>Through the years, Omung'i SDA Church has remained steadfastly committed to spreading the three angels' messages (Revelation 14:6-12), engaging in meaningful community outreach, and nurturing spiritual growth through systematic Bible study, earnest prayer, and warm Christian fellowship. Our church has been a beacon of light in this region, drawing souls to Christ and preparing people for His soon return.</p>
+                
+                <p><strong>Our Heritage</strong></p>
+                <p>As part of the global Seventh-day Adventist Church family, we trace our spiritual heritage back to the Great Disappointment of 1844 and the subsequent rise of the Advent movement. We hold firmly to the belief that Bible prophecy clearly indicates Christ's return is imminent, and we strive to live each day in ready anticipation of that glorious event.</p>
+                
+                <p><strong>Present Day Ministry</strong></p>
+                <p>Today, Omung'i SDA Church continues to serve the Migori community through various ministries including Bible education, youth programs, community service, and health awareness initiatives. Our mission remains unchanged: to proclaim the everlasting gospel of Jesus Christ, make disciples through baptism, and prepare the world for Christ's soon return.</p>
+                
+                <p><strong>Looking to the Future</strong></p>
+                <p>As we face the challenges of modern life, we remain confident in God's guiding hand and the promise of Revelation 21:1-4: "Behold, the tabernacle of God is with men, and He will dwell with them... And God will wipe away every tear from their eyes." We invite you to join us on this journey of faith as we await our Lord's return.</p>
+            </div>
+        </div>
+        
+        <div id="spiritual-focus-section" class="about-section" style="display:none;">
+            <h3 class="section-subtitle"><i class="fas fa-pray"></i> Our Spiritual Focus</h3>
+            <div class="focus-grid">
+                <div class="focus-item"><i class="fas fa-cloud-showers-heavy"></i><h4>The Latter Rain</h4><p>We await the outpouring of God's Spirit.</p></div>
+                <div class="focus-item"><i class="fas fa-praying-hands"></i><h4>Prayer & Revival</h4><p>Continuous prayer and spiritual revival.</p></div>
+                <div class="focus-item"><i class="fas fa-evangelion"></i><h4>Evangelism</h4><p>Sharing the gospel through outreach.</p></div>
+                <div class="focus-item"><i class="fas fa-user-friends"></i><h4>Discipleship</h4><p>Making disciples through Bible study.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function showAbout(id) {
+    document.getElementById('mission-vision-section').style.display = 'none';
+    document.getElementById('beliefs-section').style.display = 'none';
+    document.getElementById('church-history-section').style.display = 'none';
+    document.getElementById('spiritual-focus-section').style.display = 'none';
+    var target = document.getElementById(id + '-section');
+    if (id === 'mission-vision') target.style.display = 'flex';
+    else target.style.display = 'block';
+}
+</script>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Omung'i SDA Church. All rights reserved.</p>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

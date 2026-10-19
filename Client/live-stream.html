@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omung'i SDA Church - Live Streaming. Watch our services live.">
+    <title>Live Streaming - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .live-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+        
+        .live-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .live-header h1 {
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .live-header p {
+            color: var(--light-text);
+            font-size: 18px;
+        }
+        
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 25px;
+            background: #e53e3e;
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .live-status .pulse {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .live-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        
+        .video-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .video-container {
+            position: relative;
+            background: #000;
+            aspect-ratio: 16/9;
+        }
+        
+        .video-container video,
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: white;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+        }
+        
+        .video-placeholder i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .video-placeholder p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        .video-controls {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            flex: 1;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .control-btn .btn-label {
+            white-space: nowrap;
+        }
+
+        .control-btn.primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .control-btn.primary:hover {
+            background: #c53030;
+        }
+
+        .control-btn.secondary {
+            background: var(--light-bg);
+            color: var(--dark-text);
+        }
+
+        .control-btn.secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .video-info {
+            padding: 25px;
+        }
+        
+        .video-info h2 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .video-description {
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+        
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .schedule-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .schedule-card h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .schedule-card h3 i {
+            color: var(--accent-color);
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        
+        .schedule-item:hover {
+            background: #e2e8f0;
+        }
+        
+        .schedule-item.live-now {
+            border-left: 4px solid #e53e3e;
+        }
+        
+        .schedule-time {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .schedule-title {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        
+        .schedule-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .schedule-status.live {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .schedule-status.upcoming {
+            background: #3182ce;
+            color: white;
+        }
+        
+        .schedule-status.ended {
+            background: #718096;
+            color: white;
+        }
+        
+        .chat-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+        
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--light-bg);
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+        }
+        
+        .chat-message .user {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .chat-message .text {
+            color: var(--dark-text);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .chat-message .time {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-top: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+            min-width: 0;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .chat-input button:hover {
+            background: #c53030;
+        }
+        
+        .donate-card {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            color: white;
+            text-align: center;
+        }
+        
+        .donate-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .donate-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .donate-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .donate-card button {
+            padding: 12px 30px;
+            background: white;
+            color: #38a169;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .donate-card button:hover {
+            transform: scale(1.05);
+        }
+
+        .give-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .give-modal.active {
+            display: flex;
+        }
+
+        .give-modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .give-modal-content h2 {
+            color: #1a365d;
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .give-modal-content .pay-option {
+            background: #f0f4f8;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .give-modal-content .pay-option h4 {
+            color: #1a365d;
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .give-modal-content .pay-option p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .give-modal-content .pay-option .mpesa-label {
+            font-weight: bold;
+            color: #38a169;
+        }
+
+        .give-modal-content .pay-option .verse {
+            font-style: italic;
+            color: #666;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .give-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+        }
+
+        .share-modal-content h2 {
+            color: #1a365d;
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .share-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .share-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .share-option:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .share-option.facebook { background: #1877f2; }
+        .share-option.twitter { background: #1da1f2; }
+        .share-option.whatsapp { background: #25d366; }
+        .share-option.telegram { background: #0088cc; }
+        .share-option.email { background: #666; }
+        .share-option.copy { background: #1a365d; }
+
+        .share-option i {
+            font-size: 18px;
+        }
+
+        .volume-control {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .volume-control.active {
+            display: block;
+        }
+
+        .volume-control input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #e53e3e;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .volume-control input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #e53e3e;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .volume-control .volume-level {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .volume-control .volume-icon {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #1a365d;
+            font-size: 16px;
+        }
+
+        .volume-presets {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .volume-presets button {
+            flex: 1;
+            padding: 4px 2px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 9px;
+            color: #666;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .volume-presets button:hover,
+        .volume-presets button.active {
+            background: #1a365d;
+            color: white;
+            border-color: #1a365d;
+        }
+        
+        @media (max-width: 1024px) {
+            .live-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar-section {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .schedule-card, .chat-card, .donate-card {
+                flex: 1;
+                min-width: 300px;
+            }
+        }
+
+        .sermon-form-section {
+            max-width: 700px;
+            margin: 40px auto 0;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .sermon-form-section h2 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .sermon-form-section .form-group {
+            margin-bottom: 15px;
+        }
+
+        .sermon-form-section label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+        }
+
+        .sermon-form-section input,
+        .sermon-form-section textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+
+        .sermon-form-section input:focus,
+        .sermon-form-section textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .sermon-form-section textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .sermon-form-section .btn-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sermon-form-section .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sermon-form-section .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .sermon-form-section .btn-primary:hover {
+            background: #2c5282;
+        }
+
+        .sermon-form-section .btn-secondary {
+            background: #e2e8f0;
+            color: var(--dark-text);
+        }
+
+        .sermon-form-section .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .sermon-list {
+            max-width: 700px;
+            margin: 30px auto 0;
+        }
+
+        .sermon-list h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .sermon-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .sermon-item h4 {
+            color: var(--primary-color);
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .sermon-item p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: var(--light-text);
+        }
+
+        .sermon-item .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .live-header h1 {
+                font-size: 32px;
+            }
+            
+            .video-controls {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .control-btn {
+                flex: 1 1 calc(50% - 8px);
+                padding: 10px 8px;
+                font-size: 12px;
+                gap: 5px;
+            }
+
+            .control-btn .btn-label {
+                display: none;
+            }
+
+            .control-btn i {
+                font-size: 16px;
+            }
+            
+            .sidebar-section {
+                flex-direction: column;
+            }
+            
+            .schedule-card, .chat-card, .donate-card {
+                min-width: 100%;
+            }
+            
+            .video-meta {
+                flex-wrap: wrap;
+            }
+
+            .volume-control {
+                width: 55px;
+                padding: 10px;
+            }
+
+            .volume-control input[type="range"] {
+                height: 5px;
+            }
+
+            .volume-control input[type="range"]::-webkit-slider-thumb {
+                width: 16px;
+                height: 16px;
+            }
+
+            .volume-presets button {
+                font-size: 8px;
+                padding: 3px 1px;
+            }
+
+            .volume-control .volume-level {
+                font-size: 10px;
+            }
+
+            .volume-control .volume-icon {
+                font-size: 14px;
+            }
+
+            .chat-input {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .chat-input input {
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .chat-input button {
+                width: 100%;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .sermon-form-section {
+                margin: 30px 10px 0;
+                padding: 20px 15px;
+            }
+
+            .sermon-form-section .form-group {
+                margin-bottom: 12px;
+            }
+
+            .sermon-form-section .form-group label {
+                font-size: 13px;
+            }
+
+            .sermon-form-section .btn {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .sermon-form-section .btn-row {
+                flex-direction: column;
+            }
+
+            .sermon-item {
+                padding: 14px;
+            }
+
+            .sermon-item h4 {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-controls {
+                padding: 8px;
+                gap: 6px;
+            }
+
+            .control-btn {
+                flex: 1 1 calc(50% - 6px);
+                padding: 8px 5px;
+                font-size: 11px;
+            }
+
+            .control-btn i {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="max-width">
+        <div class="logo"><a href="index.html">Omung'i <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#ministries">Ministries</a></li>
+            <li><a href="index.html#choirs">Choirs</a></li>
+            <li><a href="index.html#programmes">Programmes</a></li>
+            <li><a href="index.html#elders">Elders</a></li>
+            <li><a href="live-stream.html" style="color: #e53e3e;">Live</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="live-container">
+    <div class="live-header">
+        <h1><i class="fas fa-broadcast-tower"></i> Live Streaming</h1>
+        <p>Join us live for worship services, Bible study, and special events</p>
+        <div class="live-status">
+            <span class="pulse"></span>
+            LIVE NOW
+        </div>
+    </div>
+    
+    <div class="live-grid">
+        <div class="video-section">
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Live service is currently streaming</p>
+                </div>
+            </div>
+            <div class="video-controls">
+                <button class="control-btn primary">
+                    <i class="fas fa-heart"></i> Like
+                </button>
+                <button class="control-btn secondary" onclick="showShareModal()">
+                    <i class="fas fa-share"></i> Share
+                </button>
+                <button class="control-btn secondary" style="position:relative;" onclick="toggleVolume()">
+                    <i class="fas fa-volume-up"></i> <span class="btn-label">Sound</span>
+                    <div class="volume-control" id="volumeControl">
+                        <div class="volume-icon"><i id="volumeIcon" class="fas fa-volume-up"></i></div>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="75" oninput="changeVolume(this.value)">
+                        <div class="volume-level" id="volumeLevel">75%</div>
+                        <div class="volume-presets">
+                            <button onclick="setVolume(0)" id="volMute">Mute</button>
+                            <button onclick="setVolume(25)" id="volLow">Low</button>
+                            <button onclick="setVolume(50)" id="volMed">Med</button>
+                            <button onclick="setVolume(100)" id="volHigh">High</button>
+                        </div>
+                    </div>
+                </button>
+                <button class="control-btn secondary">
+                    <i class="fas fa-expand"></i> Fullscreen
+                </button>
+            </div>
+            <div class="video-info">
+                <h2>Sabbath Morning Worship Service</h2>
+                <div class="video-meta">
+                    <span><i class="fas fa-eye"></i> 1,234 viewers</span>
+                    <span><i class="fas fa-clock"></i> Started 45 min ago</span>
+                    <span><i class="fas fa-calendar"></i> Every Saturday</span>
+                </div>
+                <p class="video-description">
+                    Join us for our weekly Sabbath morning worship service. Today's sermon is titled "Walking in Faith" based on Hebrews 11. Experience the power of God's word as we study together.
+                </p>
+            </div>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="schedule-card">
+                <h3><i class="fas fa-calendar-alt"></i> This Week's Schedule</h3>
+                
+                <div class="schedule-item live-now">
+                    <div>
+                        <div class="schedule-time">9:00 AM</div>
+                        <div class="schedule-title">Sabbath School</div>
+                    </div>
+                    <span class="schedule-status live">LIVE</span>
+                </div>
+                
+                <div class="schedule-item">
+                    <div>
+                        <div class="schedule-time">11:00 AM</div>
+                        <div class="schedule-title">Divine Service</div>
+                    </div>
+                    <span class="schedule-status upcoming">UPCOMING</span>
+                </div>
+                
+                <div class="schedule-item">
+                    <div>
+                        <div class="schedule-time">2:00 PM</div>
+                        <div class="schedule-title">Youth Fellowship</div>
+                    </div>
+                    <span class="schedule-status upcoming">UPCOMING</span>
+                </div>
+                
+                <div class="schedule-item">
+                    <div>
+                        <div class="schedule-time">6:00 PM</div>
+                        <div class="schedule-title">Evening Prayer</div>
+                    </div>
+                    <span class="schedule-status upcoming">UPCOMING</span>
+                </div>
+            </div>
+            
+            <div class="chat-card">
+                <div class="chat-header">
+                    <h3><i class="fas fa-comments"></i> Live Chat</h3>
+                    <span style="color: var(--light-text); font-size: 14px;">245 online</span>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message">
+                        <div class="user"></div>
+                        <div class="text">Blessed Sabbath everyone! 🙏</div>
+                        <div class="time">2 min ago</div>
+                    </div>
+                    <div class="chat-message">
+                        <div class="user"></div>
+                        <div class="text">Amen! Great sermon today</div>
+                        <div class="time">1 min ago</div>
+                    </div>
+                    <div class="chat-message">
+                        <div class="user"></div>
+                        <div class="text">Thank you for the wonderful worship</div>
+                        <div class="time">Just now</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()">
+                    <button onclick="sendChat()">Send</button>
+                </div>
+                <div style="padding:10px;text-align:center;border-top:1px solid #eee;">
+                    <p style="font-size:11px;color:#999;margin:0;">Chatting as: <strong id="chatUserName" style="color:#1a365d;">Guest</strong> 
+                        <a href="#" onclick="changeChatName(event)" style="color:#3182ce;font-size:11px;margin-left:5px;">Change</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="donate-card">
+                <i class="fas fa-heart"></i>
+                <h3>Support the Ministry</h3>
+                <p>Your generosity helps us continue broadcasting the gospel</p>
+                <button onclick="showGiveModal()">Give Online</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-modal-content">
+            <button class="give-modal-close" onclick="closeShareModal()">&times;</button>
+            <h2><i class="fas fa-share-alt"></i> Share this stream</h2>
+            <div class="share-options">
+                <a class="share-option facebook" id="shareFacebook" target="_blank" href="#">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a class="share-option twitter" id="shareTwitter" target="_blank" href="#">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                <a class="share-option whatsapp" id="shareWhatsApp" target="_blank" href="#">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a class="share-option telegram" id="shareTelegram" target="_blank" href="#">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a class="share-option email" id="shareEmail" href="#">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <button class="share-option copy" id="shareCopy" onclick="copyShareLink()">
+                    <i class="fas fa-copy"></i> Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Give Online Modal -->
+    <div class="give-modal" id="giveModal">
+        <div class="give-modal-content">
+            <button class="give-modal-close" onclick="closeGiveModal()">&times;</button>
+            <h2><i class="fas fa-hand-holding-heart"></i> Give to the Treasury</h2>
+            <div class="pay-option">
+                <h4><i class="fas fa-hand-holding-usd" style="color:#27ae60;"></i> Tithes</h4>
+                <p class="mpesa-label">M-Pesa: Business No. 247247</p>
+                <p>Account 821303</p>
+                <p>Return 10% of all income to God</p>
+            </div>
+            <div class="pay-option">
+                <h4><i class="fas fa-gift" style="color:#e74c3c;"></i> Offerings</h4>
+                <p class="mpesa-label">M-Pesa: Business No. 247247</p>
+                <p>Give as God leads</p>
+                <p>Any amount is welcome</p>
+            </div>
+            <div class="pay-option">
+                <h4><i class="fas fa-building" style="color:#1a365d;"></i> Building Fund</h4>
+                <p class="mpesa-label">M-Pesa: Business No. 247247</p>
+                <p>Support church expansion</p>
+            </div>
+            <p class="verse" style="text-align:center;margin-top:15px;">"Bring the whole tithe into the storehouse..." - Malachi 3:10</p>
+        </div>
+    </div>
+
+    <!-- Sermon Form -->
+    <div id="sermonFormSection" class="sermon-form-section" style="display:none;">
+        <h2 id="sermonFormTitle">Add New Sermon</h2>
+        <form id="sermonForm" onsubmit="submitSermon(event)">
+            <div class="form-group">
+                <label>Sermon Title *</label>
+                <input type="text" id="sermonTitle" required>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                <div class="form-group">
+                    <label>Preacher *</label>
+                    <input type="text" id="sermonPreacher" required>
+                </div>
+                <div class="form-group">
+                    <label>Scripture Reference</label>
+                    <input type="text" id="sermonScripture">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Topic</label>
+                <input type="text" id="sermonTopic">
+            </div>
+            <div class="form-group">
+                <label>Summary</label>
+                <textarea id="sermonSummary" rows="3"></textarea>
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Save Sermon</button>
+                <button type="button" class="btn btn-secondary" onclick="hideSermonForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Saved Sermons List -->
+    <div class="sermon-list" id="sermonListSection">
+        <h3>Saved Sermons</h3>
+        <div id="sermonListContainer"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Omung'i SDA Church. All rights reserved.</p>
+        <p class="footer-verse">"God is love" - 1 John 4:8</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function showGiveModal() {
+    document.getElementById('giveModal').classList.add('active');
+}
+
+function closeGiveModal() {
+    document.getElementById('giveModal').classList.remove('active');
+}
+
+document.getElementById('giveModal').addEventListener('click', function(e) {
+    if (e.target === this) closeGiveModal();
+});
+
+function showShareModal() {
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent('Omungi SDA Church - Live Streaming');
+    const desc = encodeURIComponent('Join us live for worship services at Omungi SDA Church!');
+
+    document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${desc}&url=${url}`;
+    document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${desc}%20${url}`;
+    document.getElementById('shareTelegram').href = `https://t.me/share/url?url=${url}&text=${title}`;
+    document.getElementById('shareEmail').href = `mailto:?subject=${title}&body=${desc}%20${url}`;
+
+    document.getElementById('shareModal').classList.add('active');
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('active');
+}
+
+function copyShareLink() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+        alert('Link copied to clipboard!');
+        closeShareModal();
+    });
+}
+
+document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+});
+
+let currentVolume = 75;
+
+function toggleVolume() {
+    const vc = document.getElementById('volumeControl');
+    vc.classList.toggle('active');
+}
+
+function changeVolume(val) {
+    currentVolume = parseInt(val);
+    document.getElementById('volumeLevel').textContent = val + '%';
+    updateVolumeIcon(val);
+    updateVolumePreset(val);
+}
+
+function setVolume(val) {
+    document.getElementById('volumeSlider').value = val;
+    changeVolume(val);
+}
+
+function updateVolumeIcon(val) {
+    const icon = document.getElementById('volumeIcon');
+    icon.className = val == 0 ? 'fas fa-volume-mute' : val < 50 ? 'fas fa-volume-down' : 'fas fa-volume-up';
+}
+
+function updateVolumePreset(val) {
+    document.querySelectorAll('.volume-presets button').forEach(b => b.classList.remove('active'));
+    if (val == 0) document.getElementById('volMute').classList.add('active');
+    else if (val <= 25) document.getElementById('volLow').classList.add('active');
+    else if (val <= 50) document.getElementById('volMed').classList.add('active');
+    else document.getElementById('volHigh').classList.add('active');
+}
+
+document.addEventListener('click', function(e) {
+    const vc = document.getElementById('volumeControl');
+    const soundBtn = vc.parentElement;
+    if (!soundBtn.contains(e.target)) {
+        vc.classList.remove('active');
+    }
+});
+
+function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    let chatName = localStorage.getItem('chatUserName');
+    if (!chatName) {
+        chatName = prompt('Enter your name for chat:');
+        if (!chatName) { input.value = ''; return; }
+        localStorage.setItem('chatUserName', chatName);
+    }
+
+    const message = {
+        name: chatName,
+        text: msg,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        id: Date.now()
+    };
+
+    const messages = JSON.parse(localStorage.getItem('liveChatMessages')) || [];
+    messages.push(message);
+    if (messages.length > 100) messages.splice(0, messages.length - 100);
+    localStorage.setItem('liveChatMessages', JSON.stringify(messages));
+
+    input.value = '';
+    renderChat();
+}
+
+function changeChatName(e) {
+    e.preventDefault();
+    const name = prompt('Enter your name:', localStorage.getItem('chatUserName') || '');
+    if (name) {
+        localStorage.setItem('chatUserName', name);
+        document.getElementById('chatUserName').textContent = name;
+    }
+}
+
+function renderChat() {
+    const container = document.getElementById('chatMessages');
+    const messages = JSON.parse(localStorage.getItem('liveChatMessages')) || [];
+    
+    const colors = ['#1a365d','#e53e3e','#38a169','#d69e2e','#6b46c1','#3182ce','#dd6b20','#e53e3e'];
+    
+    container.innerHTML = messages.map(m => {
+        const colorIndex = m.name.charCodeAt(0) % colors.length;
+        const userColor = colors[colorIndex];
+        return `
+            <div class="chat-message">
+                <div class="user" style="color:${userColor};">${m.name}</div>
+                <div class="text">${m.text}</div>
+                <div class="time">${m.time}</div>
+            </div>
+        `;
+    }).join('');
+    
+    container.scrollTop = container.scrollHeight;
+}
+
+function initChat() {
+    let chatName = localStorage.getItem('chatUserName');
+    if (!chatName) {
+        chatName = prompt('Enter your name for the live chat:');
+        if (!chatName) chatName = 'Guest';
+        localStorage.setItem('chatUserName', chatName);
+    }
+    document.getElementById('chatUserName').textContent = chatName;
+    renderChat();
+}
+
+window.addEventListener('storage', function(e) {
+    if (e.key === 'liveChatMessages') {
+        renderChat();
+    }
+});
+
+initChat();
+
+function showSermonForm() {
+    document.getElementById('sermonFormSection').style.display = 'block';
+    document.getElementById('sermonForm').reset();
+    document.getElementById('sermonFormTitle').textContent = 'Add New Sermon';
+    window.scrollTo(0, document.getElementById('sermonFormSection').offsetTop - 100);
+}
+
+function hideSermonForm() {
+    document.getElementById('sermonFormSection').style.display = 'none';
+}
+
+function submitSermon(e) {
+    e.preventDefault();
+    const sermon = {
+        title: document.getElementById('sermonTitle').value,
+        preacher: document.getElementById('sermonPreacher').value,
+        scripture: document.getElementById('sermonScripture').value,
+        topic: document.getElementById('sermonTopic').value,
+        summary: document.getElementById('sermonSummary').value,
+        date: new Date().toLocaleDateString()
+    };
+    const sermons = JSON.parse(localStorage.getItem('sermonList')) || [];
+    sermons.unshift(sermon);
+    localStorage.setItem('sermonList', JSON.stringify(sermons));
+    hideSermonForm();
+    renderSermonList();
+    alert('Sermon added!');
+}
+
+function renderSermonList() {
+    const container = document.getElementById('sermonListContainer');
+    const sermons = JSON.parse(localStorage.getItem('sermonList')) || [];
+    if (sermons.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#718096;padding:20px;">No sermons saved yet.</p>';
+        return;
+    }
+    container.innerHTML = sermons.map((s, i) => `
+        <div class="sermon-item">
+            <h4>${s.title}</h4>
+            <p><i class="fas fa-user" style="color:#1a365d;"></i> ${s.preacher}</p>
+            ${s.scripture ? `<p><i class="fas fa-book-bible"></i> ${s.scripture}</p>` : ''}
+            ${s.topic ? `<p><span style="background:#1a365d;color:white;padding:2px 8px;border-radius:10px;font-size:9px;">${s.topic}</span></p>` : ''}
+            ${s.summary ? `<p style="margin-top:6px;line-height:1.4;">${s.summary}</p>` : ''}
+            <p style="font-size:10px;color:#a0aec0;margin-top:6px;">${s.date}</p>
+            <button onclick="deleteSermon(${i})" class="delete-btn"><i class="fas fa-times"></i></button>
+        </div>
+    `).join('');
+}
+
+function deleteSermon(index) {
+    if (!confirm('Delete this sermon?')) return;
+    const sermons = JSON.parse(localStorage.getItem('sermonList')) || [];
+    sermons.splice(index, 1);
+    localStorage.setItem('sermonList', JSON.stringify(sermons));
+    renderSermonList();
+}
+
+// Check URL hash for sermon form
+if (window.location.hash === '#add-sermon') {
+    showSermonForm();
+}
+
+renderSermonList();
+</script>
+
+</body>
+</html>

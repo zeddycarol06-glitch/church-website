@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church Board - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Admin Login Overlay -->
+<div id="adminOverlay" class="admin-overlay">
+    <div class="admin-overlay-box">
+        <h2><i class="fas fa-lock"></i> Admin Access</h2>
+        <p>Enter admin PIN to access the church board</p>
+        <form id="adminLoginForm">
+            <input type="password" id="adminPIN" placeholder="Enter Admin PIN" required>
+            <button type="submit">Access Board</button>
+        </form>
+        <p class="login-error" id="loginError"></p>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </div>
+</div>
+
+<!-- Church Board Page Header -->
+<nav class="board-nav">
+    <div class="board-nav-content">
+        <div class="board-logo">Omung'i SDA Church - Admin</div>
+        <div class="board-nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" id="boardLogout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Church Board Dashboard -->
+<div class="board-container">
+    <h1>Church Board Management</h1>
+
+    <!-- Quick Stats -->
+    <div class="board-stats">
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>Members</h3>
+            <p id="memberCount">0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-user-tie"></i>
+            <h3>Board</h3>
+            <p id="boardCount">0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Meetings</h3>
+            <p id="meetingCount">0</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-money-bill-wave"></i>
+            <h3>Balance</h3>
+            <p id="statBalance">KSh 0</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="board-tabs">
+        <button class="tab-btn active" data-tab="members">Members Management</button>
+        <button class="tab-btn" data-tab="staff">Staff & Leadership</button>
+        <button class="tab-btn" data-tab="pastors">Pastors</button>
+        <button class="tab-btn" data-tab="board">Church Board</button>
+        <button class="tab-btn" data-tab="events">Events & Programs</button>
+        <button class="tab-btn" data-tab="meetings">Meetings</button>
+        <button class="tab-btn" data-tab="finances">Finances</button>
+        <button class="tab-btn" data-tab="communication">Communication</button>
+        <button class="tab-btn" data-tab="prayer">Prayer & Counseling</button>
+        <button class="tab-btn" data-tab="reports">Reports</button>
+        <button class="tab-btn" data-tab="roles">User Roles</button>
+        <button class="tab-btn" data-tab="cms">Content CMS</button>
+        <button class="tab-btn" data-tab="documents">Documents</button>
+        <button class="tab-btn" data-tab="settings">System Settings</button>
+        <button class="tab-btn" data-tab="audit">Audit Logs</button>
+        <button class="tab-btn" data-tab="announcements">Announcements</button>
+    </div>
+
+    <!-- Members Management Tab -->
+    <div class="tab-content active" id="members">
+        <div class="section-header">
+            <h2><i class="fas fa-users"></i> Member Management</h2>
+        </div>
+        <div class="form-card">
+            <h3>Add New Member</h3>
+            <div class="form-row">
+                <input type="text" id="memberName" placeholder="Full Name" required>
+                <select id="memberGender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <input type="date" id="memberDOB" placeholder="Date of Birth">
+            </div>
+            <div class="form-row">
+                <input type="tel" id="memberPhone" placeholder="Phone Number">
+                <input type="email" id="memberEmail" placeholder="Email Address">
+            </div>
+            <div class="form-row">
+                <input type="text" id="memberAddress" placeholder="Address / Residence">
+                <select id="memberStatus">
+                    <option value="active">Active Member</option>
+                    <option value="visitor">Visitor</option>
+                    <option value="transferred">Transferred</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <select id="memberBaptism">
+                    <option value="">Baptized?</option>
+                    <option value="yes">Yes - Baptized</option>
+                    <option value="no">Not Yet</option>
+                    <option value="pending">Pending</option>
+                </select>
+                <input type="date" id="baptismDate" placeholder="Baptism Date">
+            </div>
+            <div class="form-row">
+                <select id="memberMinistry">
+                    <option value="">Select Ministry/Department</option>
+                    <option value="Elders">Elders</option>
+                    <option value="Deaconry">Deaconry</option>
+                    <option value="Choir">Choir</option>
+                    <option value="Youth">Youth</option>
+                    <option value="Pathfinder">Pathfinder</option>
+                    <option value="Sabbath School">Sabbath School</option>
+                    <option value="Women Ministry">Women Ministry</option>
+                    <option value="Men Ministry">Men Ministry</option>
+                    <option value="Adventist Youth">Adventist Youth</option>
+                    <option value="Praise Team">Praise Team</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Other">Other</option>
+                </select>
+                <button type="button" id="addMember">Add Member</button>
+            </div>
+        </div>
+        <div class="form-card">
+            <h3>Search Members</h3>
+            <div class="form-row">
+                <input type="text" id="searchMembers" placeholder="Search by name, phone, or ministry...">
+                <button type="button" id="searchMembersBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+        <div class="records-list" id="membersList"></div>
+    </div>
+
+    <!-- Church Board Tab -->
+    <div class="tab-content" id="board">
+        <div class="section-header">
+            <h2><i class="fas fa-user-tie"></i> Church Board</h2>
+        </div>
+        <div class="form-card">
+            <h3>Add Board Member</h3>
+            <div class="form-row">
+                <input type="text" id="boardName" placeholder="Full Name">
+                <input type="text" id="boardPosition" placeholder="Position">
+                <input type="tel" id="boardPhone" placeholder="Phone Number">
+                <button id="addBoardMember">Add Member</button>
+            </div>
+        </div>
+        <div class="records-list" id="boardMembersList"></div>
+    </div>
+
+    <!-- Staff & Leadership Tab -->
+    <div class="tab-content" id="staff">
+        <div class="section-header">
+            <h2><i class="fas fa-user-shield"></i> Staff & Leadership Management</h2>
+        </div>
+        <div class="form-card">
+            <h3>Add Staff/Leader</h3>
+            <div class="form-row">
+                <input type="text" id="staffName" placeholder="Full Name" required>
+                <select id="staffRole">
+                    <option value="Elder">Elder</option>
+                    <option value="Head Deacon">Head Deacon</option>
+                    <option value="Deacon">Deacon</option>
+                    <option value="Treasurer">Treasurer</option>
+                    <option value="Secretary">Secretary</option>
+                    <option value="Youth Director">Youth Director</option>
+                    <option value="Sabbath School Superintendent">Sabbath School Superintendent</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="text" id="staffResponsibility" placeholder="Responsibilities">
+                <input type="tel" id="staffPhone" placeholder="Phone (Private)">
+            </div>
+            <div class="form-row">
+                <input type="email" id="staffEmail" placeholder="Email (Private)">
+                <select id="staffLoginRole">
+                    <option value="">No System Access</option>
+                    <option value="admin">Admin (Full Access)</option>
+                    <option value="editor">Editor</option>
+                    <option value="finance">Finance Only</option>
+                    <option value="member">Member Manager</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <textarea id="staffNotes" placeholder="Internal Notes"></textarea>
+            </div>
+            <button type="button" id="addStaff">Add Staff/Leader</button>
+        </div>
+        <div class="form-card">
+            <h3>Search Staff</h3>
+            <div class="form-row">
+                <input type="text" id="searchStaff" placeholder="Search by name or role...">
+                <select id="filterStaffRole">
+                    <option value="all">All Roles</option>
+                    <option value="Elder">Elders</option>
+                    <option value="Deacon">Deacons</option>
+                    <option value="Other">Other Staff</option>
+                </select>
+            </div>
+        </div>
+        <div class="records-list" id="staffList"></div>
+    </div>
+
+    <!-- Pastors Tab -->
+    <div class="tab-content" id="pastors">
+        <div class="section-header">
+            <h2><i class="fas fa-cross"></i> Pastor Management</h2>
+        </div>
+        <div class="form-card">
+            <h3>Add Pastor</h3>
+            <div class="form-row">
+                <input type="text" id="pastorName" placeholder="Full Name" required>
+                <select id="pastorTitle">
+                    <option value="Senior Pastor">Senior Pastor</option>
+                    <option value="Associate Pastor">Associate Pastor</option>
+                    <option value="Youth Pastor">Youth Pastor</option>
+                    <option value="Children's Pastor">Children's Pastor</option>
+                    <option value="Pastoral Intern">Pastoral Intern</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="tel" id="pastorPhone" placeholder="Mobile Number (Public)" required>
+                <input type="email" id="pastorEmail" placeholder="Email (Private)">
+            </div>
+            <div class="form-row">
+                <textarea id="pastorNotes" placeholder="Notes about this pastor..."></textarea>
+            </div>
+            <button type="button" id="addPastor">Save Pastor</button>
+        </div>
+        <div class="form-card">
+            <h3>Church Pastors</h3>
+            <div class="records-list" id="pastorsList"></div>
+        </div>
+    </div>
+
+    <!-- Events & Programs Tab -->
+    <div class="tab-content" id="events">
+        <div class="section-header">
+            <h2><i class="fas fa-calendar-star"></i> Events & Program Management</h2>
+        </div>
+        <div class="form-card">
+            <h3>Create New Event</h3>
+            <div class="form-row">
+                <input type="text" id="eventTitle" placeholder="Event Title" required>
+                <select id="eventCategory">
+                    <option value="Worship">Worship Service</option>
+                    <option value="Fellowship">Fellowship</option>
+                    <option value="Youth">Youth Program</option>
+                    <option value="Outreach">Community Outreach</option>
+                    <option value="Training">Training/Workshop</option>
+                    <option value="Board">Board Meeting</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="date" id="eventDate" required>
+                <input type="time" id="eventTime" required>
+                <input type="text" id="eventLocation" placeholder="Location/Venue">
+            </div>
+            <div class="form-row">
+                <input type="text" id="eventLeader" placeholder="Responsible Leader">
+                <input type="tel" id="leaderPhone" placeholder="Leader Phone">
+            </div>
+            <div class="form-row">
+                <input type="text" id="eventDescription" placeholder="Event Description">
+            </div>
+            <div class="form-row">
+                <label>Event Poster/Image:</label>
+                <input type="file" id="eventImage" accept="image/*">
+            </div>
+            <div class="form-row">
+                <label>Event Resources (PDF, Documents):</label>
+                <input type="file" id="eventResources" accept=".pdf,.doc,.docx" multiple>
+            </div>
+            <button type="button" id="addEvent">Create Event</button>
+        </div>
+        <div class="form-card">
+            <h3>Search Events</h3>
+            <div class="form-row">
+                <input type="text" id="searchEvents" placeholder="Search by title or leader...">
+                <select id="filterEvents">
+                    <option value="all">All Events</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="past">Past Events</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-card">
+            <h3>Event Resources Library</h3>
+            <div class="records-list" id="resourcesList"></div>
+        </div>
+        <div class="records-list" id="eventsList"></div>
+    </div>
+        <div class="records-list" id="boardMembersList"></div>
+    </div>
+
+    <!-- Meetings Tab -->
+    <div class="tab-content" id="meetings">
+        <div class="section-header">
+            <h2><i class="fas fa-calendar-alt"></i> Meeting Minutes</h2>
+        </div>
+        <div class="form-card">
+            <h3>Add Meeting Minutes</h3>
+            <div class="form-row">
+                <input type="date" id="meetingDate">
+                <input type="text" id="meetingAgenda" placeholder="Agenda">
+            </div>
+            <textarea id="meetingNotes" placeholder="Meeting Notes..."></textarea>
+            <button id="saveMeeting">Save Minutes</button>
+        </div>
+        <div class="records-list" id="meetingsList"></div>
+    </div>
+
+    <!-- Finances Tab -->
+    <div class="tab-content" id="finances">
+        <div class="section-header">
+            <h2><i class="fas fa-money-bill-wave"></i> Finance & Contributions</h2>
+        </div>
+        
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-arrow-up"></i> Add Tithes & Offerings</h3>
+                <input type="text" id="titheMember" placeholder="Member Name">
+                <select id="titheType">
+                    <option value="Tithe">Tithe</option>
+                    <option value="Offerings">Offerings</option>
+                    <option value="Thanksgiving">Thanksgiving</option>
+                    <option value="Building Fund">Building Fund</option>
+                    <option value="Missionary">Missionary</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="number" id="titheAmount" placeholder="Amount (KSh)">
+                <select id="titheMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="M-Pesa">M-Pesa</option>
+                    <option value="Bank">Bank Transfer</option>
+                </select>
+                <button id="addTithe" class="income-btn">Record Contribution</button>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-gift"></i> Add Donation</h3>
+                <input type="text" id="donorName" placeholder="Donor Name">
+                <input type="text" id="donationPurpose" placeholder="Purpose (e.g., Building, Community)">
+                <input type="number" id="donationAmount" placeholder="Amount (KSh)">
+                <select id="donationMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="M-Pesa">M-Pesa</option>
+                    <option value="Bank">Bank Transfer</option>
+                </select>
+                <button id="addDonation" class="income-btn">Record Donation</button>
+            </div>
+        </div>
+
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-arrow-down"></i> Add Budget/Expense</h3>
+                <input type="text" id="expenseDesc" placeholder="Description">
+                <input type="number" id="expenseAmount" placeholder="Amount (KSh)">
+                <select id="expenseCategory">
+                    <option value="Operations">Operations</option>
+                    <option value="Programs">Programs</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Ministry">Ministry</option>
+                    <option value="Other">Other</option>
+                </select>
+                <button id="addExpense" class="expense-btn">Add Expense</button>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-file-alt"></i> Financial Report</h3>
+                <select id="reportPeriod">
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Quarterly">Quarterly</option>
+                    <option value="Annual">Annual</option>
+                </select>
+                <button id="generateReport" class="report-btn">Generate Report</button>
+            </div>
+        </div>
+
+        <div class="finance-summary">
+            <div class="summary-item">
+                <span>Total Contributions:</span>
+                <span id="totalContributions" class="income-text">KSh 0</span>
+            </div>
+            <div class="summary-item">
+                <span>Total Donations:</span>
+                <span id="totalDonations" class="income-text">KSh 0</span>
+            </div>
+            <div class="summary-item">
+                <span>Total Expenses:</span>
+                <span id="totalExpenses" class="expense-text">KSh 0</span>
+            </div>
+            <div class="summary-item total">
+                <span>Current Balance:</span>
+                <span id="balance">KSh 0</span>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Contribution Records</h3>
+            <div class="records-list" id="contributionsList"></div>
+        </div>
+
+        <div class="form-card">
+            <h3>Donation Records</h3>
+            <div class="records-list" id="donationsList"></div>
+        </div>
+
+        <div class="form-card">
+            <h3>Expense Records</h3>
+            <div class="records-list" id="expensesList"></div>
+        </div>
+    </div>
+
+    <!-- Communication Tab -->
+    <div class="tab-content" id="communication">
+        <div class="section-header">
+            <h2><i class="fas fa-envelope"></i> Communication System</h2>
+        </div>
+        
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-bullhorn"></i> Bulk Announcement</h3>
+                <div class="form-row">
+                    <select id="messageAudience">
+                        <option value="all">All Members</option>
+                        <option value="leaders">Leaders Only</option>
+                        <option value="youth">Youth</option>
+                        <option value="elders">Elders</option>
+                        <option value="choir">Choir</option>
+                        <option value="pathfinder">Pathfinder</option>
+                    </select>
+                    <select id="messageChannel">
+                        <option value="sms">SMS</option>
+                        <option value="email">Email</option>
+                        <option value="both">SMS + Email</option>
+                    </select>
+                </div>
+                <textarea id="bulkMessage" placeholder="Type your message here..." rows="4"></textarea>
+                <button id="sendBulkMessage" class="income-btn">Send Message</button>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-comments"></i> Internal Messaging</h3>
+                <div class="form-row">
+                    <select id="messageRecipient">
+                        <option value="">Select Recipient</option>
+                        <option value="pastor">Pastor</option>
+                        <option value="elder">Elder</option>
+                        <option value="treasurer">Treasurer</option>
+                        <option value="board">Board Members</option>
+                    </select>
+                </div>
+                <textarea id="internalMessage" placeholder="Private message..." rows="3"></textarea>
+                <button id="sendInternalMessage" class="income-btn">Send Internal</button>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-praying-hands"></i> Prayer Requests</h3>
+            <div class="records-list" id="prayerRequestsList">
+                <p class="no-records">No prayer requests</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-history"></i> Message History</h3>
+            <div class="records-list" id="messageHistoryList">
+                <p class="no-records">No messages sent</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prayer & Counseling Tab -->
+    <div class="tab-content" id="prayer">
+        <div class="section-header">
+            <h2><i class="fas fa-praying-hands"></i> Prayer & Counseling Requests</h2>
+        </div>
+        
+        <div class="form-card">
+            <h3>Pending Requests</h3>
+            <div class="form-row">
+                <select id="filterPrayerStatus">
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="handled">Handled</option>
+                    <option value="all">All Requests</option>
+                </select>
+            </div>
+            <div class="records-list" id="prayerRequestsList"></div>
+        </div>
+
+        <div class="form-card">
+            <h3>Request Details</h3>
+            <div id="prayerRequestDetails">
+                <p class="no-records">Select a request to view details</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Assign & Update</h3>
+            <div class="form-row">
+                <select id="prayerAssignee">
+                    <option value="">Select Leader</option>
+                    <option value="Pastor">Pastor</option>
+                    <option value="Elder">Elder</option>
+                    <option value="Counselor">Counselor</option>
+                    <option value="Youth Leader">Youth Leader</option>
+                </select>
+                <select id="prayerStatus">
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="handled">Handled</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <textarea id="prayerNotes" placeholder="Internal notes..." rows="3"></textarea>
+            </div>
+            <button type="button" id="updatePrayerRequest" class="income-btn">Update Request</button>
+        </div>
+    </div>
+
+    <!-- Reports Tab -->
+    <div class="tab-content" id="reports">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+        </div>
+        
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-users"></i> Membership Report</h3>
+                <div class="form-row">
+                    <select id="membershipReportType">
+                        <option value="summary">Summary</option>
+                        <option value="growth">Growth Report</option>
+                        <option value="ministry">By Ministry</option>
+                        <option value="baptism">Baptism Status</option>
+                    </select>
+                </div>
+                <button id="generateMembershipReport" class="report-btn">Generate Report</button>
+                <div id="membershipReportOutput"></div>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-money-bill-wave"></i> Financial Report</h3>
+                <div class="form-row">
+                    <select id="financialReportPeriod">
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="annual">Annual</option>
+                    </select>
+                </div>
+                <button id="generateFinancialReport" class="report-btn">Generate Report</button>
+                <div id="financialReportOutput"></div>
+            </div>
+        </div>
+
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-calendar-check"></i> Attendance Report</h3>
+                <div class="form-row">
+                    <input type="month" id="attendanceMonth">
+                </div>
+                <button id="generateAttendanceReport" class="report-btn">Generate Report</button>
+                <div id="attendanceReportOutput"></div>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-calendar-star"></i> Event Participation</h3>
+                <button id="generateEventReport" class="report-btn">View All Events</button>
+                <div id="eventReportOutput"></div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-download"></i> Export Data</h3>
+            <div class="form-row">
+                <button id="exportMembers" class="report-btn"><i class="fas fa-download"></i> Export Members CSV</button>
+                <button id="exportFinance" class="report-btn"><i class="fas fa-download"></i> Export Finance CSV</button>
+                <button id="exportEvents" class="report-btn"><i class="fas fa-download"></i> Export Events CSV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Roles Tab -->
+    <div class="tab-content" id="roles">
+        <div class="section-header">
+            <h2><i class="fas fa-user-shield"></i> User Roles & Permissions</h2>
+        </div>
+        
+        <div class="form-card">
+            <h3>Add System User</h3>
+            <div class="form-row">
+                <input type="text" id="systemUsername" placeholder="Username" required>
+                <select id="systemRole">
+                    <option value="admin">Super Admin (Full Control)</option>
+                    <option value="pastor">Pastor (View + Limited Edit)</option>
+                    <option value="finance">Finance Officer (Finance Only)</option>
+                    <option value="media">Media/Admin (Content Only)</option>
+                    <option value="editor">Editor (Content Edit)</option>
+                    <option value="viewer">Viewer (View Only)</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="password" id="systemPassword" placeholder="Password">
+                <input type="tel" id="systemPhone" placeholder="Phone for verification">
+            </div>
+            <button type="button" id="addSystemUser">Create User</button>
+        </div>
+
+        <div class="form-card">
+            <h3>Role Permissions</h3>
+            <table class="permissions-table">
+                <tr>
+                    <th>Role</th>
+                    <th>Members</th>
+                    <th>Finance</th>
+                    <th>Events</th>
+                    <th>Reports</th>
+                    <th>Settings</th>
+                </tr>
+                <tr>
+                    <td><strong>Super Admin</strong></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Pastor</strong></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Finance Officer</strong></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Media/Admin</strong></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Editor</strong></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Viewer</strong></td>
+                    <td><i class="fas fa-eye"></i></td>
+                    <td><i class="fas fa-eye"></i></td>
+                    <td><i class="fas fa-eye"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="form-card">
+            <h3>Active System Users</h3>
+            <div class="records-list" id="systemUsersList"></div>
+        </div>
+    </div>
+
+    <!-- Content CMS Tab -->
+    <div class="tab-content" id="cms">
+        <div class="section-header">
+            <h2><i class="fas fa-edit"></i> Content Management (CMS)</h2>
+        </div>
+        
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-bible"></i> Sermons</h3>
+                <div class="form-row">
+                    <input type="text" id="sermonTitle" placeholder="Sermon Title">
+                    <input type="date" id="sermonDate">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="sermonPreacher" placeholder="Preacher">
+                    <input type="file" id="sermonAudio" accept="audio/*,video/*">
+                </div>
+                <div class="form-row">
+                    <textarea id="sermonNotes" placeholder="Sermon Notes/Summary" rows="3"></textarea>
+                </div>
+                <button type="button" id="addSermon" class="income-btn">Upload Sermon</button>
+                <div class="records-list" id="sermonsList"></div>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-book"></i> Blog/Devotionals</h3>
+                <div class="form-row">
+                    <input type="text" id="blogTitle" placeholder="Title">
+                    <select id="blogCategory">
+                        <option value="Devotional">Daily Devotional</option>
+                        <option value="Blog">Blog Post</option>
+                        <option value="Study">Bible Study</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="blogDate">
+                    <select id="blogVisibility">
+                        <option value="public">Public</option>
+                        <option value="members">Members Only</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <textarea id="blogContent" placeholder="Write your devotional or blog post..." rows="5"></textarea>
+                </div>
+                <button type="button" id="addBlogPost" class="income-btn">Publish</button>
+                <div class="records-list" id="blogsList"></div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-home"></i> Homepage Sections</h3>
+            <div class="form-row">
+                <input type="text" id="homepageSectionTitle" placeholder="Section Title (e.g., Welcome Message)">
+                <select id="homepageSectionPosition">
+                    <option value="1">Position 1 (Top)</option>
+                    <option value="2">Position 2</option>
+                    <option value="3">Position 3</option>
+                    <option value="4">Position 4</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <textarea id="homepageSectionContent" placeholder="Section content..." rows="3"></textarea>
+            </div>
+            <button type="button" id="addHomepageSection" class="income-btn">Update Homepage</button>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-images"></i> Media Gallery</h3>
+            <div class="form-row">
+                <input type="text" id="galleryTitle" placeholder="Image Title">
+                <input type="file" id="galleryImage" accept="image/*">
+            </div>
+            <button type="button" id="addGalleryImage" class="income-btn">Add to Gallery</button>
+            <div class="records-list" id="galleryList"></div>
+        </div>
+    </div>
+
+    <!-- Documents Tab -->
+    <div class="tab-content" id="documents">
+        <div class="section-header">
+            <h2><i class="fas fa-folder-open"></i> Document Storage (Internal)</h2>
+        </div>
+        
+        <div class="form-card">
+            <h3>Upload Document</h3>
+            <div class="form-row">
+                <input type="text" id="docTitle" placeholder="Document Title" required>
+                <select id="docType">
+                    <option value="minutes">Meeting Minutes</option>
+                    <option value="constitution">Church Constitution</option>
+                    <option value="report">Internal Report</option>
+                    <option value="certificate">Certificate</option>
+                    <option value="policy">Policy Document</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="text" id="docDescription" placeholder="Brief Description">
+                <input type="date" id="docDate">
+            </div>
+            <div class="form-row">
+                <label>Upload File:</label>
+                <input type="file" id="docFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png">
+            </div>
+            <div class="form-row">
+                <textarea id="docContent" placeholder="Or paste document content here..." rows="5"></textarea>
+            </div>
+            <button type="button" id="addDocument" class="income-btn">Save Document</button>
+        </div>
+
+        <div class="form-card">
+            <h3>Search Documents</h3>
+            <div class="form-row">
+                <input type="text" id="searchDocs" placeholder="Search by title...">
+                <select id="filterDocType">
+                    <option value="all">All Types</option>
+                    <option value="minutes">Meeting Minutes</option>
+                    <option value="constitution">Constitution</option>
+                    <option value="report">Reports</option>
+                    <option value="certificate">Certificates</option>
+                    <option value="policy">Policies</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Meeting Minutes</h3>
+            <div class="records-list" id="minutesList">
+                <p class="no-records">No meeting minutes saved</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Constitution & Policies</h3>
+            <div class="records-list" id="constitutionList">
+                <p class="no-records">No documents saved</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Certificates & Reports</h3>
+            <div class="records-list" id="reportsDocsList">
+                <p class="no-records">No documents saved</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Settings Tab -->
+    <div class="tab-content" id="settings">
+        <div class="section-header">
+            <h2><i class="fas fa-cog"></i> System Settings</h2>
+        </div>
+        
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-church"></i> Church Details</h3>
+                <div class="form-row">
+                    <input type="text" id="churchName" placeholder="Church Name">
+                    <input type="tel" id="churchPhone" placeholder="Phone Number">
+                </div>
+                <div class="form-row">
+                    <input type="email" id="churchEmail" placeholder="Email Address">
+                    <input type="text" id="churchAddress" placeholder="Physical Address">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="churchLocation" placeholder="Location/Region">
+                </div>
+                <button type="button" id="saveChurchDetails" class="income-btn">Save Church Details</button>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-clock"></i> Service Times</h3>
+                <div class="form-row">
+                    <input type="text" id="sabbathSchool" placeholder="Sabbath School (e.g., 9:00 AM)">
+                    <input type="text" id="churchService" placeholder="Divine Service (e.g., 10:30 AM)">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="pmService" placeholder="PM Service (e.g., 3:00 PM)">
+                    <input type="text" id="middayPrayer" placeholder="Midday Prayer (e.g., 12:00 PM)">
+                </div>
+                <button type="button" id="saveServiceTimes" class="income-btn">Save Service Times</button>
+            </div>
+        </div>
+
+        <div class="finance-grid">
+            <div class="form-card">
+                <h3><i class="fas fa-credit-card"></i> Payment Details</h3>
+                <div class="form-row">
+                    <input type="text" id="bankName" placeholder="Bank Name">
+                    <input type="text" id="accountName" placeholder="Account Name">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="accountNumber" placeholder="Account Number">
+                    <input type="text" id="mpesaNumber" placeholder="M-Pesa Paybill/Till">
+                </div>
+                <button type="button" id="savePaymentDetails" class="income-btn">Save Payment Details</button>
+            </div>
+            <div class="form-card">
+                <h3><i class="fas fa-key"></i> API Integrations</h3>
+                <div class="form-row">
+                    <input type="text" id="smsApi" placeholder="SMS API Key">
+                    <input type="text" id="smsSenderId" placeholder="SMS Sender ID">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="emailApi" placeholder="Email API Key">
+                    <input type="text" id="emailSender" placeholder="Email Sender">
+                </div>
+                <div class="form-row">
+                    <input type="password" id="paymentApi" placeholder="Payment API Key">
+                </div>
+                <button type="button" id="saveApiKeys" class="income-btn">Save API Settings</button>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3><i class="fas fa-info-circle"></i> Current Settings</h3>
+            <div id="currentSettings">
+                <p class="no-records">Loading settings...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audit Logs Tab -->
+    <div class="tab-content" id="audit">
+        <div class="section-header">
+            <h2><i class="fas fa-history"></i> Audit Logs</h2>
+        </div>
+        
+        <div class="form-card">
+            <h3>Filter Logs</h3>
+            <div class="form-row">
+                <select id="auditFilterType">
+                    <option value="all">All Actions</option>
+                    <option value="login">Logins</option>
+                    <option value="create">Created Records</option>
+                    <option value="update">Updated Records</option>
+                    <option value="delete">Deleted Records</option>
+                    <option value="financial">Financial Changes</option>
+                    <option value="settings">Settings Changes</option>
+                </select>
+                <input type="date" id="auditDateFrom" placeholder="From Date">
+                <input type="date" id="auditDateTo" placeholder="To Date">
+            </div>
+            <div class="form-row">
+                <input type="text" id="auditSearchUser" placeholder="Search by user...">
+                <button type="button" id="filterAuditLogs" class="income-btn">Apply Filter</button>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Recent Activity</h3>
+            <div class="records-list" id="auditLogsList"></div>
+        </div>
+
+        <div class="form-card">
+            <h3>Security Alerts</h3>
+            <div class="records-list" id="securityAlertsList">
+                <p class="no-records">No security alerts</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>Export Logs</h3>
+            <button type="button" id="exportAuditLogs" class="report-btn"><i class="fas fa-download"></i> Export Logs CSV</button>
+        </div>
+    </div>
+
+    <!-- Announcements Tab -->
+    <div class="tab-content" id="announcements">
+        <div class="section-header">
+            <h2><i class="fas fa-bullhorn"></i> Announcements</h2>
+        </div>
+        <div class="form-card">
+            <h3>Post Announcement</h3>
+            <input type="text" id="announcementTitle" placeholder="Announcement Title">
+            <textarea id="announcementText" placeholder="Write announcement..."></textarea>
+            <button id="postAnnouncement">Post Announcement</button>
+        </div>
+        <div class="records-list" id="announcementsList"></div>
+    </div>
+</div>
+
+<footer class="board-footer">
+    <p>&copy; 2026 Omung'i SDA Church - Admin Panel</p>
+</footer>
+
+<script src="board.js"></script>
+
+</body>
+</html>

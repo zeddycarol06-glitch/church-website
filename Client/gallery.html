@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Omung'i SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="scroll-up-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-angle-up"></i></div>
+
+<nav>
+    <div class="max-width">
+        <div class="logo"><a href="index.html">Omung'i <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="church-board.html"><i class="fas fa-cog"></i> Admin</a></li>
+        </ul>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<section class="gallery" id="gallery">
+    <div class="max-width">
+        <h2 class="title">Photo Gallery</h2>
+        <div class="gallery-content">
+            <div class="gallery-filters">
+                <button class="gallery-filter active" data-filter="all">All</button>
+                <button class="gallery-filter" data-filter="worship">Worship</button>
+                <button class="gallery-filter" data-filter="youth">Youth</button>
+                <button class="gallery-filter" data-filter="outreach">Outreach</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <p style="text-align:center;width:100%;padding:40px;">No photos uploaded yet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Omung'i SDA Church. All rights reserved.</p>
+    </div>
+</footer>
+<script src="script.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initGallery);</script>
+</body>
+</html>

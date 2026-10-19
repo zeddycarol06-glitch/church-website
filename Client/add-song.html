@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omungi SDA Church - Add a Song">
+    <title>Add a Song - Omungi SDA Church</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .song-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+        
+        .song-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .song-header h1 {
+            font-size: 36px;
+            color: #1a365d;
+            margin-bottom: 10px;
+        }
+        
+        .song-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .song-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a365d;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a365d;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+            line-height: 1.6;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #1a365d;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2c5282;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .songs-list-section {
+            max-width: 700px;
+            margin: 30px auto 0;
+        }
+        
+        .songs-list-section h3 {
+            font-size: 20px;
+            color: #1a365d;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .song-item {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .song-item h4 {
+            color: #1a365d;
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+        
+        .song-item p {
+            margin: 4px 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .song-item .lyrics-preview {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #555;
+            line-height: 1.4;
+            max-height: 50px;
+            overflow: hidden;
+        }
+        
+        .song-item .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .song-header h1 {
+                font-size: 28px;
+            }
+            
+            .song-form {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .btn-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="max-width">
+        <div class="logo"><a href="index.html">Omungi <span>SDA Church</span></a></div>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#sermons">Sermons</a></li>
+            <li><a href="index.html#songs">Songs</a></li>
+            <li><a href="index.html#programmes">Programmes</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<div class="song-container">
+    <div class="song-header">
+        <h1><i class="fas fa-music"></i> Add a Song</h1>
+        <p>Share a hymn, worship song, or church choir song</p>
+    </div>
+    
+    <div class="song-form">
+        <form id="songForm" onsubmit="submitSong(event)">
+            <div class="form-group">
+                <label>Song Title *</label>
+                <input type="text" id="songTitle" placeholder="e.g. Amazing Grace" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Choir / Group</label>
+                    <select id="songChoir">
+                        <option value="">Select Choir (optional)</option>
+                        <option value="Main Choir">Main Choir</option>
+                        <option value="Youth Choir">Youth Choir</option>
+                        <option value="Children's Choir">Children's Choir</option>
+                        <option value="SOP">SOP</option>
+                        <option value="Ambassadors">Ambassadors</option>
+                        <option value="Adventurers">Adventurers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Author / Composer</label>
+                    <input type="text" id="songAuthor" placeholder="e.g. John Newton">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="songCategory">
+                        <option value="hymn">Hymn</option>
+                        <option value="worship">Worship</option>
+                        <option value="gospel">Gospel</option>
+                        <option value="choir">Choir</option>
+                        <option value="sabbath">Sabbath</option>
+                        <option value="praise">Praise</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Language</label>
+                    <select id="songLanguage">
+                        <option value="English">English</option>
+                        <option value="Swahili">Swahili</option>
+                        <option value="Luhya">Luhya</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Lyrics</label>
+                <textarea id="songLyrics" placeholder="Enter the full lyrics here..."></textarea>
+            </div>
+            <div class="btn-row">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Song</button>
+                <button type="reset" class="btn btn-secondary"><i class="fas fa-redo"></i> Clear</button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Saved Songs List -->
+    <div class="songs-list-section">
+        <h3>Saved Songs</h3>
+        <div id="songsListContainer"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Omungi SDA Church. All rights reserved.</p>
+        <p class="footer-verse">"Sing to the Lord a new song" - Psalm 96:1</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function submitSong(e) {
+    e.preventDefault();
+    const song = {
+        title: document.getElementById('songTitle').value,
+        choir: document.getElementById('songChoir').value,
+        author: document.getElementById('songAuthor').value,
+        category: document.getElementById('songCategory').value,
+        language: document.getElementById('songLanguage').value,
+        lyrics: document.getElementById('songLyrics').value,
+        date: new Date().toLocaleDateString()
+    };
+    const songs = JSON.parse(localStorage.getItem('songList')) || [];
+    songs.unshift(song);
+    localStorage.setItem('songList', JSON.stringify(songs));
+    document.getElementById('songForm').reset();
+    renderSongList();
+    alert('Song saved!');
+}
+
+function renderSongList() {
+    const container = document.getElementById('songsListContainer');
+    const songs = JSON.parse(localStorage.getItem('songList')) || [];
+    if (songs.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#718096;padding:20px;">No songs saved yet.</p>';
+        return;
+    }
+    container.innerHTML = songs.map((s, i) => `
+        <div class="song-item">
+            <h4><i class="fas fa-music" style="color:#e53e3e;"></i> ${s.title}</h4>
+            ${s.choir ? `<p><i class="fas fa-users" style="color:#1a365d;"></i> ${s.choir}</p>` : ''}
+            ${s.author ? `<p><i class="fas fa-user"></i> ${s.author}</p>` : ''}
+            <p><span style="background:#1a365d;color:white;padding:2px 8px;border-radius:10px;font-size:9px;">${s.category}</span>
+               ${s.language ? `<span style="background:#666;color:white;padding:2px 8px;border-radius:10px;font-size:9px;margin-left:4px;">${s.language}</span>` : ''}</p>
+            ${s.lyrics ? `<div class="lyrics-preview">${s.lyrics}</div>` : ''}
+            <p style="font-size:10px;color:#a0aec0;margin-top:8px;">${s.date}</p>
+            <button onclick="deleteSong(${i})" class="delete-btn"><i class="fas fa-times"></i></button>
+        </div>
+    `).join('');
+}
+
+function deleteSong(index) {
+    if (!confirm('Delete this song?')) return;
+    const songs = JSON.parse(localStorage.getItem('songList')) || [];
+    songs.splice(index, 1);
+    localStorage.setItem('songList', JSON.stringify(songs));
+    renderSongList();
+}
+
+renderSongList();
+</script>
+
+</body>
+</html>
